@@ -23,14 +23,14 @@ export function validate(data){
  if(data.name.length<2||data.name.length>100)return 'Vul uw naam in.';
  if(data.city.length<2||data.city.length>100)return 'Vul uw woonplaats in.';
  if(data.email.length<5||data.email.length>150||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email))return 'Vul een geldig e-mailadres in.';
- if(data.phone&&(!/^[+\d ()./-]{6,30}$/.test(data.phone)||data.phone.replace(/\D/g,'').length<6))return 'Vul een geldig telefoonnummer in, of laat het veld leeg.';
+ if(!/^[+\d ()./-]{6,30}$/.test(data.phone)||data.phone.replace(/\D/g,'').length<6)return 'Vul een geldig telefoonnummer in.';
  if(!TYPES.includes(data.type))return 'Geef aan of de aanvraag particulier, zakelijk of voor een VvE is.';
  if(!SERVICES.includes(data.service))return 'Kies de werkzaamheden.';
  if(data.requestKey&&!UUID.test(data.requestKey))return 'Vernieuw de pagina en probeer opnieuw.';
  return null;
 }
 
-const label=data=>`Naam: ${data.name}\nWoonplaats: ${data.city}\nType: ${data.type}\nE-mail: ${data.email}\nTelefoon: ${data.phone||'niet ingevuld'}\nWerkzaamheden: ${data.service}`;
+const label=data=>`Naam: ${data.name}\nWoonplaats: ${data.city}\nType: ${data.type}\nE-mail: ${data.email}\nTelefoon: ${data.phone}\nWerkzaamheden: ${data.service}`;
 
 /** Mail naar Stef met de aanvraag. */
 export function mailToOwner(data,{from,to=OWNER_EMAIL,id}){

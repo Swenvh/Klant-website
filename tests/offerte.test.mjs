@@ -15,7 +15,7 @@ test('verplichte velden en formaten worden gecontroleerd',()=>{
  assert.match(validate(normalize({...goed,name:'J'})),/naam/);
  assert.match(validate(normalize({...goed,email:'geen-adres'})),/e-mailadres/);
  assert.match(validate(normalize({...goed,phone:'abc'})),/telefoonnummer/);
- assert.equal(validate(normalize({...goed,phone:''})),null);
+ assert.match(validate(normalize({...goed,phone:''})),/telefoonnummer/);
  assert.match(validate(normalize({...goed,service:'Dakdekken'})),/werkzaamheden/);
  assert.match(validate(normalize({...goed,type:'Overheid'})),/particulier, zakelijk/);
  assert.match(validate(normalize({...goed,requestKey:'nee'})),/Vernieuw/);
