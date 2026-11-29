@@ -934,3 +934,24 @@ h1{font-size:clamp(60px,6.4vw,96px)}.page-home .hero h1{font-size:clamp(60px,6vw
 .bedankt-beeld img{width:100%;height:100%;object-fit:cover;object-position:55% 50%}
 @media(max-width:900px){.bedankt-grid{grid-template-columns:1fr;gap:38px}.bedankt-beeld{aspect-ratio:4/3;order:-1}.bedankt-beeld img{object-position:50% 45%}}
 @media(max-width:600px){.bedankt-tekst h1{font-size:34px}.bedankt-stappen li{gap:16px;padding:16px 0}.bedankt-stappen li>span{font-size:24px;min-width:34px}}
+
+/* Offerteformulier als quiz: een vraag per stap (test 2026-11-29) */
+.stap-voortgang{margin:22px 0 6px}
+.stap-tel{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9a9a9a;margin-bottom:8px}
+.stap-balk{height:3px;background:#3a3a3a;overflow:hidden}
+.stap-balk i{display:block;height:100%;width:33.3%;background:#fff;transition:width .35s ease}
+.stap{padding-top:18px}
+.stap-kop{font-family:'EB Garamond',Georgia,serif;font-size:26px;line-height:1.2;margin:0 0 16px;color:#fff}
+.stap-kop span{color:#9a9a9a;font-family:Poppins,Arial,sans-serif;font-size:16px}
+.stap .keuzes{margin:0}
+.stap .keuzes legend{display:none}
+.stap-nav{display:flex;align-items:center;gap:22px;margin-top:22px}
+.stap-terug{background:none;border:0;color:#cfcfcf;font:inherit;font-size:14px;padding:8px 0;cursor:pointer;border-bottom:1px solid currentColor}
+.stap-terug:hover{color:#fff}
+.quote-form.is-quiz .stap{display:none}
+.quote-form.is-quiz .stap.is-actief{display:block;animation:stap-in .3s ease}
+.quote-form.is-quiz .stap[data-stap="1"] .stap-nav,.quote-form.is-quiz .stap[data-stap="2"] .stap-volgende{display:none}
+.quote-form.is-quiz .stap[data-stap="1"] .keuze>span,.quote-form.is-quiz .stap[data-stap="2"] .keuze>span{font-size:15px;padding:12px 18px}
+.quote-form:not(.is-quiz) .stap-voortgang,.quote-form:not(.is-quiz) .stap-nav{display:none}
+@keyframes stap-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.quote-form.is-quiz .stap.is-actief{animation:none}}

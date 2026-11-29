@@ -169,3 +169,22 @@ document.querySelectorAll('.plaats-projecten').forEach(section=>{
   r.addEventListener('click',()=>{if(r.dataset.was==='1'){r.checked=false;r.dataset.was='';r.dispatchEvent(new Event('change',{bubbles:true}));}});
  });
 })();
+
+// Offerteformulier als quiz: een vraag per stap. Keuzes gaan vanzelf door; "Terug" kan altijd.
+(()=>{const form=document.querySelector('#offerte');if(!form||!form.querySelector('.stap'))return;
+ const stappen=[...form.querySelectorAll('.stap')],tel=form.querySelector('.stap-tel'),balk=form.querySelector('.stap-balk i');
+ let huidig=1;form.classList.add('is-quiz');
+ const toon=(n,focus)=>{huidig=n;stappen.forEach(s=>s.classList.toggle('is-actief',+s.dataset.stap===n));
+  if(tel)tel.textContent='Stap '+n+' van '+stappen.length;if(balk)balk.style.width=(n/stappen.length*100)+'%';
+  if(focus){const el=stappen[n-1].querySelector('input:not([type=radio]):not([type=hidden]),label.keuze input');if(el&&n===3)el.focus({preventScroll:true});}
+  if(form.getBoundingClientRect().top<0)form.scrollIntoView({behavior:'smooth',block:'start'});};
+ const geldig=n=>{for(const el of stappen[n-1].querySelectorAll('input,select,textarea')){if(!el.checkValidity()){el.reportValidity();return false;}}return true;};
+ form.addEventListener('click',e=>{const t=e.target.closest('.stap-volgende,.stap-terug');if(!t)return;e.preventDefault();
+  if(t.classList.contains('stap-terug'))toon(Math.max(1,huidig-1));else if(geldig(huidig))toon(Math.min(stappen.length,huidig+1),true);});
+ form.addEventListener('change',e=>{const r=e.target;if(r.type!=='radio'||!r.checked)return;const n=+r.closest('.stap')?.dataset.stap;
+  if(n&&n<stappen.length&&n===huidig)setTimeout(()=>{if(r.checked&&huidig===n)toon(n+1,true);},220);});
+ // Vooraf gekozen dienst via ?dienst=: vraag 1 blijft, vraag 2 is dan al beantwoord.
+ const gekozen=form.querySelector('input[name=service]:checked');
+ toon(1);
+ if(gekozen){form.addEventListener('change',e=>{if(e.target.name==='type'&&e.target.checked&&huidig===1&&form.querySelector('input[name=service]:checked'))setTimeout(()=>toon(3,true),230);},{once:false});}
+})();

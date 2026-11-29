@@ -468,6 +468,24 @@ form.xpath('.//button[@type="submit"]')[0].text='Verstuur mijn aanvraag'
 cls('form-status',form)[0].text=''
 note=cls('form-note',form)[0]
 insert_content(note,'Uw aanvraag geeft uw wensen door; het is nog geen opdracht om te schilderen. Lees hoe we met uw gegevens omgaan in de <a href="/privacy/">privacyverklaring</a>.')
+# Quizvariant (test, 2026-11-29): een vraag per stap; zonder JavaScript staat alles gewoon onder elkaar.
+_fs=form.xpath('./fieldset[@class="keuzes"]');_rows=form.xpath('./div[@class="form-row"]');_hp=form.xpath('./div[@class="form-honeypot"]')[0];_ts=form.xpath('./div[@class="turnstile-slot"]');_btn=form.xpath('./button[@type="submit"]')[0];_st=cls('form-status',form)[0]
+form.find('p').text='Drie korte vragen, dan weet Stef genoeg om bij u langs te komen voor een gratis en vrijblijvende offerte.'
+_prog=html.fromstring('<div class="stap-voortgang" aria-hidden="true"><span class="stap-tel">Stap 1 van 3</span><div class="stap-balk"><i></i></div></div>');form.find('p').addnext(_prog)
+def _stap(n,kop,items,terug,volgende):
+ el=html.fromstring(f'<div class="stap" data-stap="{n}"><p class="stap-kop">{kop}</p></div>')
+ for it in items: el.append(it)
+ nav=html.fromstring('<div class="stap-nav"></div>')
+ if terug: nav.append(html.fromstring('<button type="button" class="stap-terug">Terug</button>'))
+ if volgende: nav.append(html.fromstring('<button type="button" class="button stap-volgende">Volgende</button>'))
+ if len(nav): el.append(nav)
+ return el
+for f_ in _fs: f_.find('legend').text='';f_.find('legend').remove(f_.find('legend').find('span'))
+_s1=_stap(1,'Voor wie is de aanvraag? <span>*</span>',[_fs[0]],False,True)
+_s2=_stap(2,'Waar kunnen we u mee helpen? <span>*</span>',[_fs[1]],True,True)
+_s3=_stap(3,'Hoe kan Stef u bereiken?',_rows+[note,_hp]+_ts,True,False)
+_s3.append(_btn)
+_prog.addnext(_s1);_s1.addnext(_s2);_s2.addnext(_s3);_s3.addnext(_st)
 form.append(html.fromstring('<div class="quote-help"><p>Liever appcontact?</p><a class="text-link" id="quote-whatsapp" href="https://api.whatsapp.com/send?phone=31624996700&text=Hoi%20Stef%20%F0%9F%91%8B" target="_blank" rel="noopener noreferrer">Bespreek uw wensen via WhatsApp</a><p>U kunt ook bellen: <a href="tel:+31624996700">06 24 99 67 00</a>.</p></div>'))
 cls('contact-intro',contact)[0].append(html.fromstring('<div class="contact-voorwaarden"><p class="eyebrow">ALGEMENE VOORWAARDEN</p><p>Op al onze offertes en overeenkomsten zijn algemene voorwaarden van toepassing. Voor consumenten zijn dat de <a href="'+VOORWAARDEN['consument']+'" type="application/pdf">Algemene consumentenvoorwaarden voor de schilders-, onderhouds- en glaszetbranche in Nederland</a>, voor overige opdrachtgevers de <a href="'+VOORWAARDEN['zakelijk']+'" type="application/pdf">Algemene voorwaarden voor de zakelijke markt voor de schilders-, onderhouds- en glaszetbranche in Nederland</a>. Beide zijn gedeponeerd bij de Kamer van Koophandel te Gouda onder nummer 40409386. Op verzoek sturen wij u kosteloos een exemplaar.</p></div>'))
 side=cls('contact-intro',contact)[0]
