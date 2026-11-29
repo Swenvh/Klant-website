@@ -1,7 +1,7 @@
 // Offerteaanvragen: validatie, mails en hulpfuncties zonder Cloudflare-specifieke imports,
 // zodat tests/offerte.test.mjs ze in Node kan draaien.
 
-export const SERVICES=['Binnenschilderwerk','Buitenschilderwerk','Houtrotreparatie','Onderhoud & renovatie','Spuitwerk','Behangwerk','Zakelijk & VvE-schilderwerk','Meerdere werkzaamheden / ik weet het nog niet'];
+export const SERVICES=['Binnenschilderwerk','Buitenschilderwerk','Houtrotreparatie','Onderhoud & renovatie','Spuitwerk','Behangwerk','Zakelijk & VvE-schilderwerk'];
 export const TYPES=['Particulier','Zakelijk','VvE'];
 export const MAX_BODY_BYTES=64*1024;
 export const OWNER_EMAIL='info@vanommenschilderwerken.nl';

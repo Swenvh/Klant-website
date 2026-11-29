@@ -465,7 +465,6 @@ form.find('h3').tag='h2'
 form.find('h2').text='Vraag een offerte aan'
 form.find('p').text='Benieuwd wat wij voor u kunnen betekenen? Vraag een offerte aan, dan komen wij vrijblijvend bij u langs om samen het werk aan uw woning of pand te bekijken. Uw wensen en ons advies verwerken wij in een gratis en vrijblijvende offerte. Velden met een * zijn verplicht.'
 form.xpath('.//button[@type="submit"]')[0].text='Verstuur mijn aanvraag'
-_last=form.xpath('(.//input[@name="service"])[last()]')[0];_last.set('value','Meerdere werkzaamheden / ik weet het nog niet');_last.getnext().text='Meerdere werkzaamheden / ik weet het nog niet'
 cls('form-status',form)[0].text=''
 note=cls('form-note',form)[0]
 insert_content(note,'Uw aanvraag geeft uw wensen door; het is nog geen opdracht om te schilderen. Lees hoe we met uw gegevens omgaan in de <a href="/privacy/">privacyverklaring</a>.')
