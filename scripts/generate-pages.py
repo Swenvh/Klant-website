@@ -97,9 +97,10 @@ def render(route,title,desc,content,active,home=False,gallery=False,private=Fals
  if SEO.get('google_site_verification'):
   head.append(html.Element('meta',name='google-site-verification',content=SEO['google_site_verification']))
  insert_content(s.get_element_by_id('main'),content)
- if route=='/contact/' and SEO.get('turnstile_site_key'):
+ slots=s.xpath('//form[@id="offerte"]//div[@class="turnstile-slot"]') if SEO.get('turnstile_site_key') else []
+ if slots:
   head.append(html.fromstring('<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>'))
-  slot=s.xpath('//form[@id="offerte"]//div[@class="turnstile-slot"]')[0];slot.set('class','cf-turnstile');slot.set('data-sitekey',SEO['turnstile_site_key']);slot.set('data-language','nl');slot.set('data-theme','light')
+  slot=slots[0];slot.set('class','cf-turnstile');slot.set('data-sitekey',SEO['turnstile_site_key']);slot.set('data-language','nl');slot.set('data-theme','light')
  if route=='/diensten/':
   for heading in cls('service-tile',s):
    heading.find('.//h3').tag='h2'
