@@ -13,7 +13,7 @@ const clean=value=>typeof value==='string'?value.replace(/[\u0000-\u0008\u000b\u
 /** Normaliseert de ingevulde velden. Onbekende velden vallen weg. */
 export function normalize(fields){
  const get=name=>clean(fields?.[name]);
- return {name:get('name'),email:get('email').toLowerCase(),phone:get('phone'),city:get('city'),type:get('type'),service:get('service'),requestKey:get('requestKey'),website:get('website')};
+ return {name:get('name'),company:get('company'),email:get('email').toLowerCase(),phone:get('phone'),city:get('city'),type:get('type'),service:get('service'),requestKey:get('requestKey'),website:get('website')};
 }
 
 /** Geeft een foutmelding voor de bezoeker, of null als de aanvraag klopt. */
@@ -25,18 +25,20 @@ export function validate(data){
  if(data.email.length<5||data.email.length>150||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email))return 'Vul een geldig e-mailadres in.';
  if(!/^[+\d ()./-]{6,30}$/.test(data.phone)||data.phone.replace(/\D/g,'').length<6)return 'Vul een geldig telefoonnummer in.';
  if(!TYPES.includes(data.type))return 'Geef aan of de aanvraag particulier, zakelijk of voor een VvE is.';
+ if(data.type==='Zakelijk'&&data.company.length<2)return 'Vul de bedrijfsnaam in.';
+ if(data.company.length>120)return 'Vul de bedrijfsnaam in.';
  if(!SERVICES.includes(data.service))return 'Kies de werkzaamheden.';
  if(data.requestKey&&!UUID.test(data.requestKey))return 'Vernieuw de pagina en probeer opnieuw.';
  return null;
 }
 
-const label=data=>`Naam: ${data.name}\nWoonplaats: ${data.city}\nType: ${data.type}\nE-mail: ${data.email}\nTelefoon: ${data.phone}\nWerkzaamheden: ${data.service}`;
+const label=data=>`${data.company?'Bedrijf: '+data.company+'\n':''}Naam: ${data.name}\nWoonplaats: ${data.city}\nType: ${data.type}\nE-mail: ${data.email}\nTelefoon: ${data.phone}\nWerkzaamheden: ${data.service}`;
 
 /** Mail naar Stef met de aanvraag. */
 export function mailToOwner(data,{from,to=OWNER_EMAIL,id}){
  return {
   from,to:[to],reply_to:data.email,
-  subject:`Offerteaanvraag (${data.type.toLowerCase()}): ${data.service} in ${data.city} (${data.name})`,
+  subject:`Offerteaanvraag (${data.type.toLowerCase()}): ${data.service} in ${data.city} (${data.company||data.name})`,
   text:`Nieuwe offerteaanvraag via de website.\n\n${label(data)}\n\nAntwoord op deze mail om de klant te bereiken.\nAanvraagnummer: ${id}`,
  };
 }

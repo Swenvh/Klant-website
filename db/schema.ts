@@ -8,6 +8,7 @@ export const quoteRequests=sqliteTable('quote_requests',{
  email:text('email').notNull(),
  phone:text('phone').notNull().default(''),
  city:text('city').notNull(),
+ company:text('company').notNull().default(''),
  customerType:text('customer_type').notNull().default('Particulier'),
  service:text('service').notNull(),
  mailOwnerId:text('mail_owner_id'),

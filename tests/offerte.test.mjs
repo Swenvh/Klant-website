@@ -20,6 +20,9 @@ test('verplichte velden en formaten worden gecontroleerd',()=>{
  assert.match(validate(normalize({...goed,type:'Overheid'})),/particulier, zakelijk/);
  assert.match(validate(normalize({...goed,requestKey:'nee'})),/Vernieuw/);
  assert.match(validate(normalize({...goed,website:'http://spam'})),/niet worden verwerkt/);
+ assert.match(validate(normalize({...goed,type:'Zakelijk'})),/bedrijfsnaam/);
+ assert.equal(validate(normalize({...goed,type:'Zakelijk',company:'Bouwbedrijf Jansen'})),null);
+ assert.equal(validate(normalize({...goed,company:''})),null);
  assert.equal(SERVICES.length,7);
 });
 test('mails bevatten de aanvraag en het antwoordadres',()=>{

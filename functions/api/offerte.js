@@ -43,8 +43,8 @@ export async function onRequestPost({request,env,waitUntil}){
   if(existing)return reply(request,200,null);
   if(!await throttle(request,env))return reply(request,429,'U heeft al meerdere aanvragen gedaan. Probeer het later opnieuw of bel '+OWNER_PHONE+'.');
   const id=crypto.randomUUID(),now=Date.now();
-  await env.DB.prepare('INSERT INTO quote_requests (id,request_key,name,email,phone,city,customer_type,service,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(request_key) DO NOTHING')
-   .bind(id,requestKey,data.name,data.email,data.phone,data.city,data.type,data.service,'nieuw',now,now).run();
+  await env.DB.prepare('INSERT INTO quote_requests (id,request_key,name,company,email,phone,city,customer_type,service,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(request_key) DO NOTHING')
+   .bind(id,requestKey,data.name,data.company,data.email,data.phone,data.city,data.type,data.service,'nieuw',now,now).run();
   const saved=await env.DB.prepare('SELECT id FROM quote_requests WHERE request_key=?').bind(requestKey).first();
   const mail=async()=>{
    if(!env.RESEND_API_KEY||!env.MAIL_FROM){await env.DB.prepare('UPDATE quote_requests SET status=? WHERE id=?').bind('mail_niet_ingesteld',saved.id).run();return;}

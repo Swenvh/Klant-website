@@ -1,0 +1,1 @@
+ALTER TABLE `quote_requests` ADD `company` text DEFAULT '' NOT NULL;

@@ -188,3 +188,8 @@ document.querySelectorAll('.plaats-projecten').forEach(section=>{
  toon(1);
  if(gekozen){form.addEventListener('change',e=>{if(e.target.name==='type'&&e.target.checked&&huidig===1&&form.querySelector('input[name=service]:checked'))setTimeout(()=>toon(3,true),230);},{once:false});}
 })();
+
+// Bedrijfsnaam alleen tonen en verplichten bij een zakelijke aanvraag.
+(()=>{const form=document.querySelector('#offerte');const veld=form?.querySelector('input[name=company]');if(!form||!veld)return;
+ const zet=()=>{const z=form.querySelector('input[name=type]:checked')?.value==='Zakelijk';form.classList.toggle('is-zakelijk',z);veld.required=z;if(!z)veld.value='';const nl=form.querySelector('.naam-label');if(nl)nl.textContent=z?'Contactpersoon':'Uw naam';};
+ form.addEventListener('change',e=>{if(e.target.name==='type')zet();});zet();})();

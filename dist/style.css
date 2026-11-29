@@ -955,3 +955,7 @@ h1{font-size:clamp(60px,6.4vw,96px)}.page-home .hero h1{font-size:clamp(60px,6vw
 .quote-form:not(.is-quiz) .stap-voortgang,.quote-form:not(.is-quiz) .stap-nav{display:none}
 @keyframes stap-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.quote-form.is-quiz .stap.is-actief{animation:none}}
+/* Bedrijfsnaam alleen bij zakelijke aanvraag */
+.form-row-bedrijf{display:none}
+.quote-form.is-zakelijk .form-row-bedrijf{display:grid}
+.quote-form.is-zakelijk .form-row-bedrijf{grid-template-columns:1fr}

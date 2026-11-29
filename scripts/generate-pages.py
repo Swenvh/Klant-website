@@ -469,7 +469,7 @@ cls('form-status',form)[0].text=''
 note=cls('form-note',form)[0]
 insert_content(note,'Uw aanvraag geeft uw wensen door; het is nog geen opdracht om te schilderen. Lees hoe we met uw gegevens omgaan in de <a href="/privacy/">privacyverklaring</a>.')
 # Quizvariant (test, 2026-11-29): een vraag per stap; zonder JavaScript staat alles gewoon onder elkaar.
-_fs=form.xpath('./fieldset[@class="keuzes"]');_rows=form.xpath('./div[@class="form-row"]');_hp=form.xpath('./div[@class="form-honeypot"]')[0];_ts=form.xpath('./div[@class="turnstile-slot"]');_btn=form.xpath('./button[@type="submit"]')[0];_st=cls('form-status',form)[0]
+_fs=form.xpath('./fieldset[@class="keuzes"]');_rows=form.xpath('./div[contains(@class,"form-row")]');_hp=form.xpath('./div[@class="form-honeypot"]')[0];_ts=form.xpath('./div[@class="turnstile-slot"]');_btn=form.xpath('./button[@type="submit"]')[0];_st=cls('form-status',form)[0]
 form.find('p').text='Drie korte vragen, dan weet Stef genoeg om bij u langs te komen voor een gratis en vrijblijvende offerte.'
 _prog=html.fromstring('<div class="stap-voortgang" aria-hidden="true"><span class="stap-tel">Stap 1 van 3</span><div class="stap-balk"><i></i></div></div>');form.find('p').addnext(_prog)
 def _stap(n,kop,items,terug,volgende):
