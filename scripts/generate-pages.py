@@ -490,6 +490,7 @@ form.append(html.fromstring('<div class="quote-help"><p>Liever appcontact?</p><a
 cls('contact-intro',contact)[0].append(html.fromstring('<div class="contact-voorwaarden"><p class="eyebrow">ALGEMENE VOORWAARDEN</p><p>Op al onze offertes en overeenkomsten zijn algemene voorwaarden van toepassing. Voor consumenten zijn dat de <a href="'+VOORWAARDEN['consument']+'" type="application/pdf">Algemene consumentenvoorwaarden voor de schilders-, onderhouds- en glaszetbranche in Nederland</a>, voor overige opdrachtgevers de <a href="'+VOORWAARDEN['zakelijk']+'" type="application/pdf">Algemene voorwaarden voor de zakelijke markt voor de schilders-, onderhouds- en glaszetbranche in Nederland</a>. Beide zijn gedeponeerd bij de Kamer van Koophandel te Gouda onder nummer 40409386. Op verzoek sturen wij u kosteloos een exemplaar.</p></div>'))
 side=cls('contact-intro',contact)[0]
 offerte_side=deepcopy(side)
+for _wa in offerte_side.xpath('.//a[contains(@class,"text-link") and contains(@href,"whatsapp")]'):_wa.getparent().remove(_wa)  # op /offerte/ staat WhatsApp al in het formulier
 offerte_side.find('p').text='LIEVER DIRECT CONTACT?'
 h=offerte_side.find('h2');h.clear();h.text='Bel of app Stef';h.append(html.fromstring('<br>'));h.find('br').tail='gerust even.'
 offerte_side.findall('p')[1].clear();offerte_side.findall('p')[1].text='Twijfelt u of iets kan, of wilt u eerst overleggen? Een belletje of appje is zo gedaan.'
