@@ -988,3 +988,8 @@ h1{font-size:clamp(60px,6.4vw,96px)}.page-home .hero h1{font-size:clamp(60px,6vw
 /* Behangwerk: staande foto met de rol vlies. */
 .dienst-band-foto:has(img[src*="behangwerk-renovlies"]){aspect-ratio:3/4}
 .dienst-band-foto img[src*="behangwerk-renovlies"],.dienst-band-foto img[srcset*="behangwerk-renovlies"]{object-position:center 60%}
+/* Tekstband zonder foto (bijv. Vliesbehang op Behangwerk): uitleg links, voordelen rechts. */
+.dienst-band-los{align-items:center}
+.dienst-band-lijst{list-style:none;margin:0;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:12px;background:var(--soft)}
+.dienst-band-lijst li{position:relative;padding-left:26px;font-size:16px;line-height:1.6;color:#333}
+.dienst-band-lijst li:before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;background:#171717;-webkit-mask:url(/assets/kwast.png) center/contain no-repeat;mask:url(/assets/kwast.png) center/contain no-repeat}
