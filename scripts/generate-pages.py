@@ -192,9 +192,9 @@ def render(route,title,desc,content,active,home=False,gallery=False,private=Fals
   if indexable:ROUTES.append(route);LLMS_PAGES.append((route,title,desc))
 
 hero_element=deepcopy(cls('hero')[0])
-hero_element.xpath('.//div[@class="hero-content"]/p[not(@class)]')[0].text='Geef uw woning een frisse uitstraling. Kwalitatief schilderwerk, binnen en buiten.'
-for br in hero_element.xpath('.//div[@class="hero-content"]/p[not(@class)]/br'):
- br.getparent().remove(br)
+_hero_p=hero_element.xpath('.//div[@class="hero-content"]/p[not(@class)]')[0]
+for _c in list(_hero_p):_hero_p.remove(_c)
+_hero_p.text='Geef uw woning een frisse uitstraling.';html.etree.SubElement(_hero_p,'br').tail='Kwalitatief schilderwerk, binnen en buiten.'
 hero=serial(hero_element)
 featured='''<section class="projecten-balk section-pad" aria-labelledby="projecten-balk-title"><div><p class="eyebrow">WIE U VOOR GINGEN</p><h2 id="projecten-balk-title">Projecten</h2></div><a class="text-link" href="/projecten/">Bekijk alle afgeronde projecten</a></section>'''
 

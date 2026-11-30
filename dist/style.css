@@ -972,3 +972,5 @@ h1{font-size:clamp(60px,6.4vw,96px)}.page-home .hero h1{font-size:clamp(60px,6vw
  .page-home .van-hero .hero-content .button{margin-top:32px}
  .page-home .van-hero:before{background:linear-gradient(90deg,#000c 0%,#000a 34%,#0005 55%,#0000 74%)}
 }
+/* Ondertekst homepage-hero: tweede zin op een nieuwe regel. */
+.page-home .van-hero .hero-content>p br{display:inline}
