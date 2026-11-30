@@ -982,3 +982,6 @@ h1{font-size:clamp(60px,6.4vw,96px)}.page-home .hero h1{font-size:clamp(60px,6vw
 @media(max-width:600px){
  .page-home .van-hero .hero-content h1{font-size:clamp(30px,9vw,44px);line-height:1.08}
 }
+/* Google-logo voor de reviewlink in de voettekst. */
+.footer-columns a.footer-review{display:flex;align-items:center;gap:10px}
+.footer-review .google-g{flex:none;width:18px;height:18px;background:#fff;border-radius:50%;padding:2px;box-sizing:content-box}
