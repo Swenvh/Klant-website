@@ -7,7 +7,7 @@ const read=p=>readFileSync(new URL('../dist/'+p,import.meta.url),'utf8');
 test('_headers zet beveiligingsheaders, cache en content-types',()=>{
  const headers=read('_headers');
  for(const h of ['Strict-Transport-Security','X-Content-Type-Options: nosniff','Referrer-Policy','Permissions-Policy','X-Frame-Options','Content-Security-Policy'])assert.match(headers,new RegExp(h));
- assert.match(headers,/\/assets\/\*\n\s+Cache-Control: public, max-age=604800/);
+ assert.match(headers,/\/assets\/\*\n\s+! Cache-Control\n\s+Cache-Control: public, max-age=604800/);
  assert.match(headers,/\/llms\.txt\n\s+Content-Type: text\/plain/);
  assert.match(headers,/\/sitemap\.xml\n\s+Content-Type: application\/xml/);
  assert.match(headers,/script-src 'self' https:\/\/challenges\.cloudflare\.com/);

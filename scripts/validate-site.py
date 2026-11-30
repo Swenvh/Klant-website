@@ -96,7 +96,35 @@ assert all(config['origin']+r in (out/'llms.txt').read_text() for r in indexable
 for fact in ('Stef van Ommen','Bovendwarsweg 78','Elburg, Nunspeet, Zwolle, Wezep','Binnenschilderwerk','KvK: 95415033'):
  assert fact in (out/'llms.txt').read_text(), ('llms fact',fact)
 css=(out/'style.css').read_text();assert css.count('{')==css.count('}')
-print(f'Validated {len(documents)} pages: navigation, links, headings, metadata, schema, assets and sitemap.')
+# SEO-eindcontrole 2026-11-30: deze checks laten de build falen.
+import re
+for route,doc in documents.items():
+ title=doc.find('.//title').text
+ assert 30<=len(title)<=60, ('title length',route,len(title))
+ description=doc.xpath('//meta[@name="description"]/@content')[0]
+ assert 70<=len(description)<=160, ('description length',route,len(description))
+ assert doc.get('lang')=='nl', ('lang',route)
+ types=[]
+ for block in doc.xpath('//script[@type="application/ld+json"]'):
+  data=json.loads(block.text)
+  for item in data.get('@graph',[data]):
+   t=item.get('@type');types+=t if isinstance(t,list) else [t]
+ assert 'FAQPage' not in types, ('FAQPage',route)
+ if route!='/' and route in indexable_routes:assert 'BreadcrumbList' in types, ('breadcrumb schema',route)
+ main_imgs=doc.xpath('//main//img')
+ if main_imgs:assert main_imgs[0].get('loading')!='lazy', ('first main image lazy',route)
+ high=doc.xpath('//img[@fetchpriority="high"]')
+ assert len(high)<=1, ('fetchpriority high',route,len(high))
+ assert not any(i.get('loading')=='lazy' for i in high), ('fetchpriority high + lazy',route)
+ for srcset in doc.xpath('//img/@srcset | //source/@srcset'):
+  for w in re.findall(r'\s(\d+)w(?:,|$)',srcset):assert int(w)<=2560, ('srcset wider than 2560w',route,w)
+blocks=re.split(r'\n(?=\S)',(out/'_headers').read_text().strip())
+for block in blocks:
+ lines=block.splitlines();path=lines[0].strip();body=[l.strip() for l in lines[1:]]
+ if path!='/*' and any(l.lower().startswith('cache-control:') for l in body):
+  assert '! Cache-Control' in body, ('_headers without ! Cache-Control',path)
+assert any(b.startswith('https://van-ommen-schilderwerken.pages.dev/*') and 'X-Robots-Tag: noindex' in b for b in blocks), 'pages.dev noindex'
+print(f'Validated {len(documents)} pages: navigation, links, headings, metadata, schema, assets and sitemap, SEO-eindcontrole.')
 for route,doc in documents.items():
  assert not doc.xpath('//main//details[summary]|//*[@id="vragen"]|//a[contains(@href,"#vragen")]'), ('faq removed',route)
 for naam in ['algemene-voorwaarden-consument.pdf','algemene-voorwaarden-zakelijk.pdf']:

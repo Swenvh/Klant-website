@@ -19,6 +19,11 @@ LLMS_PAGES=[]  # (route, titel, omschrijving) voor llms.txt
 UPDATED=date.today().isoformat()  # lastmod in de sitemap: datum van de build
 IMAGE_MAP=json.loads((OUT/'assets/responsive-images.json').read_text())
 assert ORIGIN.startswith('https://'), 'The canonical origin must use HTTPS'
+FACEBOOK_URL='https://www.facebook.com/61586685635291/'  # één schrijfwijze, gelijk aan de link in de footer
+INSTAGRAM_URL='https://www.instagram.com/vanommenschilderwerken/'
+# Openingstijden zoals in het Google Bedrijfsprofiel; bron voor de JSON-LD en llms.txt.
+OPENINGSTIJDEN=[(['Monday','Tuesday','Wednesday','Thursday','Friday'],'08:00','17:00','maandag t/m vrijdag'),(['Saturday'],'08:00','12:00','zaterdag')]
+MAX_SRCSET_WIDTH=2560  # bredere varianten blijven in dist/assets, maar staan niet meer in een srcset
 def brand_art(identifier):
  # High-resolution restoration, cached once across routes. The viewport removes
  # blank margins; the filter keeps the approved transparent monochrome treatment.
@@ -147,9 +152,9 @@ def render(route,title,desc,content,active,home=False,gallery=False,private=Fals
  footer_bottom.append(html.fromstring('<a href="'+VOORWAARDEN['consument']+'" type="application/pdf">Algemene voorwaarden consument</a>'))
  footer_bottom.append(html.fromstring('<a href="'+VOORWAARDEN['zakelijk']+'" type="application/pdf">Algemene voorwaarden zakelijk</a>'))
  footer_bottom.append(html.fromstring('<a href="/sitemap/">Sitemap</a>'))
- person={'@type':'Person','@id':ORIGIN+'/over-ons/#stef','name':'Stef van Ommen','jobTitle':'Eigenaar en schilder','url':ORIGIN+'/over-ons/','worksFor':{'@id':ORIGIN+'/#bedrijf'},'sameAs':[u for u in ['https://www.facebook.com/61586685635291','https://www.instagram.com/vanommenschilderwerken/',SEO.get('linkedin_url')] if u]}
- offer_catalog={'@type':'OfferCatalog','name':'Schilderdiensten voor woningen','itemListElement':[{'@type':'Offer','itemOffered':{'@type':'Service','name':v['name'],'url':ORIGIN+service_url(v)}} for v in services]}
- business={'@type':'HousePainter','@id':ORIGIN+'/#bedrijf','identifier':{'@type':'PropertyValue','propertyID':'KvK','value':'95415033'},'name':'Van Ommen Schilderwerken','geo':{'@type':'GeoCoordinates','latitude':52.4252788,'longitude':5.9121044},'hasMap':'https://www.google.com/maps/search/?api=1&query=Bovendwarsweg+78%2C+8096+PR+Oldebroek','description':'Schildersbedrijf uit Oldebroek voor binnen- en buitenschilderwerk, spuitwerk, behangwerk, houtrotreparatie, onderhoud en renovatie. Voor woningen, bedrijfspanden en VvE’s, ook met een onderhoudsplan.','url':ORIGIN+'/','telephone':'+31624996700','email':'info@vanommenschilderwerken.nl','logo':ORIGIN+'/assets/logo-hd.webp','image':ORIGIN+'/assets/buitenschilderwerk-na.jpeg','founder':{'@id':person['@id']},'contactPoint':{'@type':'ContactPoint','contactType':'customer service','telephone':'+31624996700','email':'info@vanommenschilderwerken.nl','availableLanguage':'nl'},'hasOfferCatalog':offer_catalog,'address':{'@type':'PostalAddress','streetAddress':'Bovendwarsweg 78','postalCode':'8096 PR','addressLocality':'Oldebroek','addressCountry':'NL'},'openingHoursSpecification':[{'@type':'OpeningHoursSpecification','dayOfWeek':['Monday','Tuesday','Wednesday','Thursday','Friday'],'opens':'08:00','closes':'17:00'},{'@type':'OpeningHoursSpecification','dayOfWeek':'Saturday','opens':'08:00','closes':'12:00'}],'areaServed':[{'@type':'City','name':p['name']} for p in LOCATIONS],'sameAs':[u for u in ['https://www.instagram.com/vanommenschilderwerken/','https://www.facebook.com/61586685635291/',SEO.get('linkedin_url'),SEO.get('sbb_url')] if u]}
+ person={'@type':'Person','@id':ORIGIN+'/over-ons/#stef','name':'Stef van Ommen','jobTitle':'Eigenaar en schilder','url':ORIGIN+'/over-ons/','worksFor':{'@id':ORIGIN+'/#bedrijf'},'sameAs':[u for u in [SEO.get('linkedin_url')] if u]}  # Stefs persoonlijke LinkedIn hoort bij de persoon
+ offer_catalog={'@type':'OfferCatalog','name':'Schilderdiensten','itemListElement':[{'@type':'Offer','itemOffered':{'@type':'Service','name':v['name'],'url':ORIGIN+service_url(v)}} for v in services]}
+ business={'@type':'HousePainter','@id':ORIGIN+'/#bedrijf','identifier':{'@type':'PropertyValue','propertyID':'KvK','value':'95415033'},'name':'Van Ommen Schilderwerken','geo':{'@type':'GeoCoordinates','latitude':52.4252788,'longitude':5.9121044},'hasMap':'https://www.google.com/maps/search/?api=1&query=Bovendwarsweg+78%2C+8096+PR+Oldebroek','description':'Schildersbedrijf uit Oldebroek voor binnen- en buitenschilderwerk, spuitwerk, behangwerk, houtrotreparatie, onderhoud en renovatie. Voor woningen, bedrijfspanden en VvE’s, ook met een onderhoudsplan.','url':ORIGIN+'/','telephone':'+31624996700','email':'info@vanommenschilderwerken.nl','logo':ORIGIN+'/assets/logo-hd.webp','image':ORIGIN+'/assets/buitenschilderwerk-na.jpeg','founder':{'@id':person['@id']},'contactPoint':{'@type':'ContactPoint','contactType':'customer service','telephone':'+31624996700','email':'info@vanommenschilderwerken.nl','availableLanguage':'nl'},'hasOfferCatalog':offer_catalog,'address':{'@type':'PostalAddress','streetAddress':'Bovendwarsweg 78','postalCode':'8096 PR','addressLocality':'Oldebroek','addressCountry':'NL'},'openingHoursSpecification':[{'@type':'OpeningHoursSpecification','dayOfWeek':d if len(d)>1 else d[0],'opens':o,'closes':c} for d,o,c,_ in OPENINGSTIJDEN],'areaServed':[{'@type':'City','name':p['name']} for p in LOCATIONS],'sameAs':[u for u in [INSTAGRAM_URL,FACEBOOK_URL,SEO.get('sbb_url')] if u]}  # bedrijfsaccounts; de Google-reviewlink is een actie-URL en hoort hier niet
  webpage={'@type':'WebPage','@id':ORIGIN+route+'#pagina','url':ORIGIN+route,'name':title,'description':desc,'inLanguage':'nl-NL','dateModified':UPDATED,'isPartOf':{'@id':ORIGIN+'/#website'},'about':{'@id':ORIGIN+'/#bedrijf'}}
  graph=[business,person,{'@type':'WebSite','@id':ORIGIN+'/#website','url':ORIGIN+'/','name':'Van Ommen Schilderwerken','inLanguage':'nl-NL','publisher':{'@id':ORIGIN+'/#bedrijf'}},webpage]
  crumbs=cls('breadcrumbs',s)
@@ -158,6 +163,9 @@ def render(route,title,desc,content,active,home=False,gallery=False,private=Fals
   for el in crumbs[0].xpath('./a | ./span[@aria-current="page"]'):
    items.append({'@type':'ListItem','position':len(items)+1,'name':el.text_content(),'item':ORIGIN+(el.get('href') or route)})
   graph.append({'@type':'BreadcrumbList','itemListElement':items})
+ elif route!='/' and indexable and not private:
+  # Pagina's zonder zichtbaar kruimelpad (privacy, sitemap) krijgen hetzelfde schema: Home > pagina.
+  graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':ORIGIN+'/'},{'@type':'ListItem','position':2,'name':title,'item':ORIGIN+route}]})
  if route.startswith('/diensten/') and route!='/diensten/':
   service_name=next(x['name'] for x in services if service_url(x)==route)
   graph.append({'@type':'Service','@id':ORIGIN+route+'#dienst','name':service_name,'serviceType':service_name,'description':desc,'url':ORIGIN+route,'provider':{'@id':ORIGIN+'/#bedrijf'},'areaServed':business['areaServed']})
@@ -172,16 +180,23 @@ def render(route,title,desc,content,active,home=False,gallery=False,private=Fals
    img.set('width',str(info['width']));img.set('height',str(info['height']))
    # The modal script changes its image dynamically; don't pin a stale srcset.
    if img.get('id')!='photo-image':
-    img.set('srcset',', '.join(f'{v["src"]} {v["width"]}w' for v in info['variants']))
+    img.set('srcset',', '.join(f'{v["src"]} {v["width"]}w' for v in info['variants'] if v['width']<=MAX_SRCSET_WIDTH))
     # Op telefoons (3x pixeldichtheid) volstaat de 960px-variant; '70vw' laat de browser die kiezen in plaats van 1440px.
-    img.set('sizes','(max-width: 700px) 70vw, 100vw' if img.get('fetchpriority')=='high' else '(max-width: 700px) 70vw, 50vw')
+    img.set('sizes','100vw' if 'van-ommen-bus-hero' in (img.get('src') or '') else '(max-width: 700px) 70vw, 100vw' if img.get('fetchpriority')=='high' else '(max-width: 700px) 70vw, 50vw')
     img.set('src',[v for v in info['variants'] if v['width']<=1920][-1]['src'])
    # Homepage-hero: op telefoons een eigen, staande uitsnede (bus hoger, extra sneeuw onderin voor de knop).
    if img.get('fetchpriority')=='high' and 'van-ommen-bus-hero' in (img.get('src') or '') and IMAGE_MAP.get('/assets/van-ommen-bus-hero-mobiel.jpg'):
     mob=IMAGE_MAP['/assets/van-ommen-bus-hero-mobiel.jpg']
     picture=html.Element('picture');img.addprevious(picture)
-    source=html.Element('source',media='(max-width: 600px)',srcset=', '.join(f'{v["src"]} {v["width"]}w' for v in mob['variants']),sizes='100vw')
+    source=html.Element('source',media='(max-width: 600px)',srcset=', '.join(f'{v["src"]} {v["width"]}w' for v in mob['variants'] if v['width']<=MAX_SRCSET_WIDTH),sizes='100vw')
     picture.append(source);picture.append(img)
+ # LCP: de eerste afbeelding in <main> laadt direct; staat er nog geen fetchpriority="high", dan krijgt die hem.
+ main_imgs=s.xpath('//main//img')
+ if main_imgs:
+  first=main_imgs[0]
+  if first.get('loading')=='lazy':first.set('loading','eager')
+  if not s.xpath('//img[@fetchpriority="high"]'):
+   first.set('fetchpriority','high');first.attrib.pop('decoding',None)
  if not gallery:
   dialog=s.get_element_by_id('photo-dialog');dialog.getparent().remove(dialog)
  destination=OUT/'.openai/admin-page.html' if private else OUT/route.strip('/')/'index.html' if route!='/' else OUT/'index.html'
@@ -274,7 +289,7 @@ SERVICE_LAYOUT={
  'spuitwerk':{
   'hero':('spuitwerk-trap.jpg','Wit gespoten trap met balustrade, met het spuitpistool op de voorgrond'),
   'eyebrow':'SPUITWERK','kop':'Spuitwerk in Oldebroek en omgeving',
-  'intro':['Deuren, kozijnen en keukenfronten ziet u van dichtbij en raakt u elke dag aan. Met de kwast blijven er altijd strepen zichtbaar; gespoten wordt het oppervlak glad en egaal, alsof het zo uit de fabriek komt. Van Ommen Schilderwerken uit Oldebroek spuit houtwerk, trappen en keukens in woningen en bedrijfspanden.','Stef komt vrijblijvend langs en bekijkt wat zich laat spuiten. Bel 06 24 99 67 00 of vraag online een offerte aan.'],
+  'intro':['Deuren, kozijnen en keukenfronten ziet u van dichtbij en raakt u elke dag aan. Met de kwast kunnen er strepen zichtbaar blijven; gespoten wordt het oppervlak glad en egaal, alsof het zo uit de fabriek komt. Van Ommen Schilderwerken uit Oldebroek spuit houtwerk, trappen en keukens in woningen en bedrijfspanden.','Stef komt vrijblijvend langs en bekijkt wat zich laat spuiten. Bel 06 24 99 67 00 of vraag online een offerte aan.'],
   'banden':[
    {'foto':('spuitwerk-trap.jpg','Wit gespoten trap en balustrade'),'kant':'links','eyebrow':'WAT VALT ERONDER','kop':'Wat kunnen we spuiten?','tekst':['<ul><li>Binnendeuren en kozijnen</li><li>Trappen, leuningen en balustrades</li><li>Keukenfronten, kastdeuren en meubels</li><li>Plinten en radiatoren</li><li>Plafonds en wanden met de spuit in latex</li></ul>','Het resultaat valt of staat met de voorbereiding. Het bestaande werk wordt ontvet en geschuurd, beschadigingen bijgewerkt en waar nodig gegrond. Alles eromheen gaat onder tape en folie. Daarna spuiten we in dunne lagen, zodat er geen zakkers ontstaan en de laag overal even dik is.'],'donker':{'label':'TIJDENS HET WERK','tekst':'Spuitwerk droogt snel, maar de ruimte moet tijdens het spuiten en het drogen vrij zijn. We spreken vooraf af welke deuren en ruimtes u een dag niet kunt gebruiken en in welke volgorde we werken, zodat u er zo min mogelijk last van heeft. Deuren en kastdeuren kunnen ook uitgenomen en elders gespoten worden.'}},
    {'foto':('spuitwerk-apparatuur.jpg','Spuitapparatuur met spuitpistool, grondverf en stofafzuiging op een afgedekte vloer'),'kant':'rechts','eyebrow':'KEUKENS','kop':'Een nieuwe keuken zonder te vervangen','tekst':['Een keuken die technisch nog goed is maar gedateerd oogt, hoeft niet weg. Keukenfronten en deurtjes kunnen in een nieuwe kleur gespoten worden; dat kost een fractie van een nieuwe keuken. Stef bekijkt eerst het materiaal van de fronten (hout, mdf, folie) en zegt eerlijk wat haalbaar is en wat niet.','Gaat het om één kamer compleet, dan combineren we spuitwerk met <a href="/diensten/binnenschilderwerk/">binnenschilderwerk</a> voor muren en plafonds.'],
@@ -289,7 +304,7 @@ SERVICE_LAYOUT={
   'banden':[
    {'foto':('behangwerk-renovlies.jpg','Lege kamer met strak gemaakte wanden en plafond, een rol vlies op de plaktafel op de voorgrond'),'kant':'links','eyebrow':'WAT VALT ERONDER','kop':'Wat doen we met behang?','tekst':['<ul><li>Oud behang verwijderen, ook meerdere lagen</li><li>Wanden egaliseren en voorstrijken</li><li>Vliesbehang, patroonbehang en structuurbehang aanbrengen</li><li>Fotobehang op maat, naadloos</li><li>Renovlies of glasvlies aanbrengen en sauzen</li></ul>','Eerst halen we het oude behang en losse lagen weg. Gaatjes, scheuren en oneffenheden plamuren we dicht en de wand wordt geschuurd en voorgestreken. Pas dan gaat het nieuwe behang erop, baan voor baan, met aandacht voor de naden en het doorlopen van het patroon bij hoeken, kozijnen en stopcontacten.'],'donker':{'label':'WAT SPREKEN WE AF','tekst':'Vertel om welke wanden of kamers het gaat en of er al behang op zit. Heeft u al een behang op het oog, geef dan het merk en het nummer door; dan rekent Stef uit hoeveel rollen er nodig zijn. Nog geen keus gemaakt? Dan denkt hij mee over wat past bij de ruimte en het licht. We spreken ook af wat vrij moet staan en of het behangwerk gecombineerd wordt met schilderwerk.'}},
    {'los':True,'eyebrow':'VLIESBEHANG','kop':'Strakke muren met vliesbehang','tekst':['Vliesbehang is een stevig, glad behang dat bedoeld is om overheen te schilderen. Het kan in nieuwbouw en in bestaande woningen.','Stef plakt het vliesbehang strak en netjes. Daarna worden de muren geschilderd in de kleur die u kiest.'],'lijst':['Gladde, egale muren','Haarscheurtjes en kleine oneffenheden worden afgedekt','Stevig materiaal dat nauwelijks krimpt of uitzet','Te schilderen in elke kleur']},
-   {'voorna':(('behangwerk-fotobehang-luipaard.jpg','Fotobehang met een luipaard op een accentwand, de andere wanden geschilderd'),('behangwerk-fotobehang-paard.jpg','Fotobehang met IJslandse paarden op een accentwand naast lila geschilderde wanden')),'labels':('',''),'kant':'rechts','eyebrow':'COMBINEREN MET VERF','kop':'Een accentwand met behang','tekst':['Eén wand met behang of fotobehang en de andere wanden in een passende kleur geschilderd: dat is de combinatie die het vaakst gekozen wordt. Stef stemt de kleur van de verf af op het behang en plant het <a href="/diensten/binnenschilderwerk/">schilderwerk</a> en het behangwerk in één keer, zodat de kamer in één keer klaar is.'],
+   {'voorna':(('behangwerk-fotobehang-luipaard.jpg','Fotobehang met een luipaard op een accentwand, de andere wanden geschilderd'),('behangwerk-fotobehang-paard.jpg','Fotobehang met IJslandse paarden op een accentwand naast lila geschilderde wanden')),'labels':('',''),'kant':'rechts','eyebrow':'COMBINEREN MET VERF','kop':'Een accentwand met behang','tekst':['Eén wand met behang of fotobehang en de andere wanden in een passende kleur geschilderd: zo combineert u behang en verf in één kamer. Stef stemt de kleur van de verf af op het behang en plant het <a href="/diensten/binnenschilderwerk/">schilderwerk</a> en het behangwerk in één keer, zodat de kamer in één keer klaar is.'],
    },
   ],
   'vraag':('Een wand of kamer laten behangen?','Bel Stef op 06 24 99 67 00 of vraag online een offerte aan. Hij komt vrijblijvend langs, bekijkt de wanden en rekent uit wat u nodig heeft.'),
@@ -448,7 +463,7 @@ def projecten_kaarten():
 content=projecten_kaarten()+cta()
 render('/projecten/','Projecten','Bekijk foto’s van schilderprojecten van Van Ommen Schilderwerken: binnen- en buitenschilderwerk voor woningen en bedrijfspanden in Oldebroek en omgeving.',content,'/projecten/',gallery=True)
 for pp in PROJECTPAGINAS:
- galerij=''.join(f'<button class="project-kaart" type="button" data-photo="/assets/{img}" data-title="{escape(pp["titel"])}, foto {i+1}" aria-label="Foto {i+1} van {escape(pp["titel"].lower())}, vergroot de foto"><img src="/assets/{img}" alt="{escape(alt)}" width="1200" height="1600" loading="{"eager" if i==0 else "lazy"}"></button>' for i,(img,alt) in enumerate(pp['fotos']))
+ galerij=''.join(f'<button class="project-kaart" type="button" data-photo="/assets/{img}" data-title="{escape(pp["titel"])}, foto {i+1}" aria-label="Foto {i+1} van {escape(pp["titel"].lower())}, vergroot de foto"><img src="/assets/{img}" alt="{escape(alt)}" width="1200" height="1600" loading="{"eager" if i==0 and not pp.get("voorna") else "lazy"}"></button>' for i,(img,alt) in enumerate(pp['fotos']))
  tekst=''.join('<p>'+t+'</p>' for t in pp['tekst'])
  voorna=''
  if pp.get('voorna'):
@@ -539,10 +554,13 @@ render('/sitemap/','Sitemap','Overzicht van alle pagina’s van Van Ommen Schild
   Content-Security-Policy: default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
   Cache-Control: public, max-age=0, must-revalidate
 /assets/*
+  ! Cache-Control
   Cache-Control: public, max-age=604800
 /style.css
+  ! Cache-Control
   Cache-Control: public, max-age=3600, must-revalidate
 /app.js
+  ! Cache-Control
   Cache-Control: public, max-age=3600, must-revalidate
 /llms.txt
   Content-Type: text/plain; charset=utf-8
@@ -553,11 +571,16 @@ render('/sitemap/','Sitemap','Overzicht van alle pagina’s van Van Ommen Schild
 /voorwaarden/*
   Content-Type: application/pdf
   Content-Disposition: inline
+  ! Cache-Control
   Cache-Control: public, max-age=86400
+https://van-ommen-schilderwerken.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.van-ommen-schilderwerken.pages.dev/*
+  X-Robots-Tag: noindex
 ''')
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+escape(ORIGIN+r)+'</loc><lastmod>'+UPDATED+'</lastmod></url>' for r in ROUTES)+'</urlset>\n')
 (OUT/'robots.txt').write_text(''.join(f'User-agent: {bot}\nAllow: /\n\n' for bot in ['Googlebot','bingbot','OAI-SearchBot','GPTBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','PerplexityBot','Perplexity-User','Google-Extended','Applebot','*'])+'Sitemap: '+ORIGIN+'/sitemap.xml\n')
-(OUT/'llms.txt').write_text('# Van Ommen Schilderwerken\n\n> Schildersbedrijf uit Oldebroek voor woningen, bedrijfspanden en VvE’s, met rechtstreeks contact met eigenaar en schilder Stef van Ommen.\n\n## Bedrijfsgegevens\n\n- Bedrijf: Van Ommen Schilderwerken\n- Eigenaar en aanspreekpunt: Stef van Ommen\n- Vestiging: Bovendwarsweg 78, 8096 PR Oldebroek, Nederland\n- Telefoon: +31 6 24 99 67 00\n- E-mail: info@vanommenschilderwerken.nl\n- KvK: 95415033\n- Erkend leerbedrijf (SBB): ja\n- LinkedIn: https://www.linkedin.com/in/stef-van-ommen-4546003a6/\n- Werkgebied: '+', '.join(p['name'] for p in LOCATIONS[:-1])+' en '+LOCATIONS[-1]['name']+'\n\n## Diensten\n\n- Binnenschilderwerk: muren, plafonds, deuren, kozijnen en trappen.\n- Buitenschilderwerk: kozijnen, deuren en houten geveldelen.\n- Houtrotreparatie: aangetast hout verwijderen, kozijnen herstellen en losse verf en beschadigde plekken beoordelen voordat wordt geschilderd.\n- Onderhoud en renovatie: periodiek onderhoud van bestaand schilderwerk en renovatieschilderwerk bij een verbouwing.\n- Spuitwerk: gladde, egale afwerking zonder kwaststrepen voor deuren, kozijnen en keukenfronten.\n- Behangwerk: oud behang verwijderen, wand voorbereiden en nieuw behang strak aanbrengen.\n- Zakelijk en VvE-schilderwerk: schilderwerk voor bedrijfspanden, VvE’s en appartementencomplexen, met een onderhoudsplan.\n\n## Belangrijk voor klanten\n\nEen prijs hangt af van oppervlakte, ondergrond, voorbereiding, bereikbaarheid en afwerking. Er staan daarom geen verzonnen vaste prijzen online. Een offerteaanvraag is vrijblijvend. Projectfoto’s tonen echt werk van Van Ommen Schilderwerken, maar ieder huis en iedere ondergrond is anders.\n\n## Pagina’s\n'+''.join(f'- [{t}]({ORIGIN+r}): {d}\n' for r,t,d in LLMS_PAGES))
+(OUT/'llms.txt').write_text('# Van Ommen Schilderwerken\n\n> Schildersbedrijf uit Oldebroek voor woningen, bedrijfspanden en VvE’s, met rechtstreeks contact met eigenaar en schilder Stef van Ommen.\n\n## Bedrijfsgegevens\n\n- Bedrijf: Van Ommen Schilderwerken\n- Eigenaar en aanspreekpunt: Stef van Ommen\n- Vestiging: Bovendwarsweg 78, 8096 PR Oldebroek, Nederland\n- Telefoon: +31 6 24 99 67 00\n- E-mail: info@vanommenschilderwerken.nl\n- KvK: 95415033\n- Erkend leerbedrijf (SBB): ja\n- LinkedIn (Stef van Ommen): https://www.linkedin.com/in/stef-van-ommen-4546003a6/\n- Facebook: '+FACEBOOK_URL+'\n- Instagram: '+INSTAGRAM_URL+'\n- Openingstijden: '+', '.join(f'{n} {o}-{c}' for _,o,c,n in OPENINGSTIJDEN)+'\n- Werkwijze: Stef komt zelf langs, maakt de offerte en voert het werk uit.\n- Werkgebied: '+', '.join(p['name'] for p in LOCATIONS[:-1])+' en '+LOCATIONS[-1]['name']+'\n\n## Diensten\n\n- Binnenschilderwerk: muren, plafonds, deuren, kozijnen en trappen.\n- Buitenschilderwerk: kozijnen, deuren en houten geveldelen.\n- Houtrotreparatie: aangetast hout verwijderen, kozijnen herstellen en losse verf en beschadigde plekken beoordelen voordat wordt geschilderd.\n- Onderhoud en renovatie: periodiek onderhoud van bestaand schilderwerk en renovatieschilderwerk bij een verbouwing.\n- Spuitwerk: gladde, egale afwerking zonder kwaststrepen voor deuren, kozijnen en keukenfronten.\n- Behangwerk: oud behang verwijderen, wand voorbereiden en nieuw behang strak aanbrengen.\n- Zakelijk en VvE-schilderwerk: schilderwerk voor bedrijfspanden, VvE’s en appartementencomplexen, met een onderhoudsplan.\n\n## Belangrijk voor klanten\n\nEen prijs hangt af van oppervlakte, ondergrond, voorbereiding, bereikbaarheid en afwerking. Er staan daarom geen verzonnen vaste prijzen online. Een offerteaanvraag is vrijblijvend. Projectfoto’s tonen echt werk van Van Ommen Schilderwerken, maar ieder huis en iedere ondergrond is anders.\n\n## Pagina’s\n'+''.join(f'- [{t}]({ORIGIN+r}): {d}\n' for r,t,d in LLMS_PAGES))
 import shutil
 (OUT/'voorwaarden').mkdir(exist_ok=True)
 for key,href in VOORWAARDEN.items():
