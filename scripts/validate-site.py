@@ -5,7 +5,13 @@ from urllib.parse import urlsplit, unquote
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from site_content import LOCATIONS
+from copy import deepcopy
+import re
 from lxml import html, etree
+
+# Plaatspagina's: maximale Jaccard-overlap van 5-woordreeksen (shingles) in <main> per paar. Boven deze drempel faalt de build (doorway-risico, audit 2026-11-30 punt 4).
+MAX_PLACE_OVERLAP=0.50
+SHINGLE_SIZE=5
 
 root=Path(__file__).resolve().parents[1]
 out=root/'dist'
@@ -124,6 +130,21 @@ for block in blocks:
  if path!='/*' and any(l.lower().startswith('cache-control:') for l in body):
   assert '! Cache-Control' in body, ('_headers without ! Cache-Control',path)
 assert any(b.startswith('https://van-ommen-schilderwerken.pages.dev/*') and 'X-Robots-Tag: noindex' in b for b in blocks), 'pages.dev noindex'
+# Doorway-check: elke plaatspagina moet genoeg eigen tekst hebben.
+import itertools
+def _shingles(doc):
+ main=deepcopy(doc.xpath('//main')[0])
+ for el in main.xpath('.//script|.//style'):el.drop_tree()
+ words=re.findall(r"[\wÀ-ÿ’'-]+",main.text_content().lower())
+ return {tuple(words[i:i+SHINGLE_SIZE]) for i in range(len(words)-SHINGLE_SIZE+1)}
+place_shingles={r:_shingles(d) for r,d in documents.items() if r.startswith('/schilder-')}
+assert len(place_shingles)==len(LOCATIONS), ('plaatspagina\'s',len(place_shingles))
+overlaps=sorted(((len(a&b)/len(a|b),ra,rb) for (ra,a),(rb,b) in itertools.combinations(place_shingles.items(),2)),reverse=True)
+assert overlaps[0][0]<=MAX_PLACE_OVERLAP, ('plaatspagina\'s te gelijk (5-woordoverlap)',round(overlaps[0][0]*100,1),overlaps[0][1],overlaps[0][2])
+for route in place_shingles:
+ links={h for h in documents[route].xpath('//section[contains(@class,"local-story")]//a/@href') if h.startswith('/diensten/')}
+ assert len(links)>=2, ('plaatspagina linkt naar minder dan 2 diensten in de tekst',route)
+print(f'Plaatspagina\'s: 5-woordoverlap max {overlaps[0][0]:.0%} ({overlaps[0][1]} / {overlaps[0][2]}), gemiddeld {sum(o[0] for o in overlaps)/len(overlaps):.0%}, drempel {MAX_PLACE_OVERLAP:.0%}.')
 print(f'Validated {len(documents)} pages: navigation, links, headings, metadata, schema, assets and sitemap, SEO-eindcontrole.')
 for route,doc in documents.items():
  assert not doc.xpath('//main//details[summary]|//*[@id="vragen"]|//a[contains(@href,"#vragen")]'), ('faq removed',route)
