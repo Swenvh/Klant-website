@@ -55,7 +55,7 @@ slugs=['binnenschilderwerk','buitenschilderwerk','houtrotreparatie','onderhoud-r
 # Volgorde in menu, dienstenpagina, zijbalk en voettekst (wens opdrachtgever 2026-11-23): binnen, buiten, zakelijk & VvE, onderhoud & renovatie, daarna de rest.
 ORDER=['binnenschilderwerk','buitenschilderwerk','zakelijk-vve','onderhoud-renovatie','houtrotreparatie','spuitwerk','behangwerk']
 for i,el in enumerate(cls('service')):
- services.append({'name':el.find('.//h3').text,'slug':slugs[i],'text':cls('service-content',el)[0].find('p').text,'tags':[e.text for e in cls('service-tags',el)[0]],'image':['binnenschilderwerk-blauwe-kamer.jpg','buitenschilderwerk-rietgedekt.jpg','onderhoud-houtrot-plamuren.jpg','woning-gevel-hoek-na.jpg','spuitwerk-trap.jpg','zakelijk-stalen-pui.jpg','behangwerk-hero.jpg'][i]})
+ services.append({'name':el.find('.//h3').text,'slug':slugs[i],'text':cls('service-content',el)[0].find('p').text,'tags':[e.text for e in cls('service-tags',el)[0]],'image':['binnenschilderwerk-blauwe-kamer.jpg','buitenschilderwerk-rietgedekt.jpg','onderhoud-houtrot-plamuren.jpg','woning-gevel-hoek-na.jpg','spuitwerk-hero.jpg','zakelijk-stalen-pui.jpg','behangwerk-hero.jpg'][i]})
 services.sort(key=lambda v:ORDER.index(v['slug']))
 nav=[('/', 'Home'),('/diensten/','Diensten'),('/projecten/','Projecten'),('/over-ons/','Over ons'),('/contact/','Contact')]
 linkmap={'#home':'/','#diensten':'/diensten/','#projecten':'/projecten/','#over':'/over-ons/','#werkwijze':'/over-ons/#werkwijze','#contact':'/contact/','#offerte':'/offerte/'}
@@ -287,7 +287,7 @@ SERVICE_LAYOUT={
   'vraag':('Wilt u weten hoe uw schilderwerk ervoor staat?','Bel Stef op 06 24 99 67 00 of vraag online een offerte aan. Hij komt vrijblijvend langs, loopt alles na en zegt wat nu nodig is en wat later kan.'),
  },
  'spuitwerk':{
-  'hero':('spuitwerk-trap.jpg','Wit gespoten trap met balustrade, met het spuitpistool op de voorgrond'),
+  'hero':('spuitwerk-hero.jpg','Schilder spuit verf op een wand met een airless spuitpistool'),
   'eyebrow':'SPUITWERK','kop':'Spuitwerk in Oldebroek en omgeving',
   'intro':['Deuren, kozijnen en keukenfronten ziet u van dichtbij en raakt u elke dag aan. Met de kwast kunnen er strepen zichtbaar blijven; gespoten wordt het oppervlak glad en egaal, alsof het zo uit de fabriek komt. Van Ommen Schilderwerken uit Oldebroek spuit houtwerk, trappen en keukens in woningen en bedrijfspanden.','Stef komt vrijblijvend langs en bekijkt wat zich laat spuiten. Bel 06 24 99 67 00 of vraag online een offerte aan.'],
   'banden':[
