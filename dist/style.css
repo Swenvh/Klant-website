@@ -985,3 +985,6 @@ h1{font-size:clamp(60px,6.4vw,96px)}.page-home .hero h1{font-size:clamp(60px,6vw
 /* Google-logo voor de reviewlink in de voettekst. */
 .footer-columns a.footer-review{display:flex;align-items:center;gap:10px}
 .footer-review .google-g{flex:none;width:18px;height:18px;background:#fff;border-radius:50%;padding:2px;box-sizing:content-box}
+/* Behangwerk: staande foto met de rol vlies. */
+.dienst-band-foto:has(img[src*="behangwerk-renovlies"]){aspect-ratio:3/4}
+.dienst-band-foto img[src*="behangwerk-renovlies"],.dienst-band-foto img[srcset*="behangwerk-renovlies"]{object-position:center 60%}
