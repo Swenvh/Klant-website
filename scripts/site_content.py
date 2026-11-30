@@ -51,9 +51,9 @@ SERVICE_COPY = {
 }
 
 # Plaatspagina's. Title, meta description en H2 blijven één sjabloon (SEO, ongewijzigd sinds 2026-11-23).
-# De tekst in <main> is per plaats eigen (herschreven 2026-11-30 tegen doorway-signalen, audit punt 4):
-# eigen intro, eigen volgorde van blokken en nadruk op 2-3 diensten. Alleen feiten die al op de site staan,
-# plus neutrale plaatsfeiten met bron (zie AI-workspace marketing/seo/vanommenschilderwerken-audit/2026-11-30-plaatspaginas-herschreven.md).
+# De tekst in <main> is per plaats anders geformuleerd (2026-11-30, tegen doorway-signalen, audit punt 4):
+# dezelfde inhoud als de vroegere standaardtekst, met eigen zinsbouw, volgorde en woordkeus, plus de eigen zin uit PLACE_EXTRA.
+# Bewust geen plaatsfeiten en geen nieuwe beweringen (besluit Swen 2026-11-30).
 # Opmaak in de blokken: [[dienst-slug|linktekst]] wordt een link naar /diensten/<slug>/, {extra} wordt de zin uit PLACE_EXTRA.
 # validate-site.py laat de build falen als twee plaatspagina's meer dan 50% 5-woordoverlap hebben.
 PLACE_TEXT = {
@@ -63,129 +63,116 @@ PLACE_TEXT = {
 # Per plaats: 'intro' (platte tekst onder de H1) en 'blocks': lijst van (h3 of '', alinea).
 PLACE_PAGES = {
  'Elburg': {
-  'intro':'Schilderwerk in Elburg, binnen en buiten, voor woningen en bedrijfspanden. Stef van Ommen komt zelf kijken en stuurt daarna een gratis en vrijblijvende offerte.',
+  'intro':'Schilderwerk aan uw woning of bedrijfspand in Elburg? Stef van Ommen komt langs, bekijkt wat er moet gebeuren en maakt een offerte. Die is gratis en vrijblijvend.',
   'blocks':[
-   ('', '{extra} Die panden vallen onder [[zakelijk-vve|zakelijk schilderwerk]]. Bij zo’n klus komen vooraf de planning rond werktijden en drukke momenten aan bod. Voor ondernemers en VvE’s in Elburg stelt Stef op verzoek een onderhoudsplan op, waarin staat welk schilderwerk wanneer aan de beurt is.'),
-   ('Oude kozijnen in de vesting van Elburg', 'Bij oudere houten kozijnen begint [[buitenschilderwerk|buitenschilderwerk]] met goed kijken. Zacht hout, open naden en donkere plekken aan de onderkant wijzen vaak op houtrot. Dat herstelt Stef eerst met [[houtrotreparatie|houtrotreparatie]]; pas daarna gaat er nieuwe verf op. Binnen schildert hij muren, plafonds, deuren en trappen, en ook spuitwerk en behangwerk kunt u bij hem aanvragen.'),
-   ('Van eerste telefoontje tot oplevering in Elburg', 'Bel, mail of vul het offerteformulier in. Stef komt langs, bekijkt de ondergrond en bespreekt kleur en planning met u. Hij blijft uw aanspreekpunt tot het werk klaar is.'),
-   ('', 'De gemeente Elburg ligt aan het Veluwemeer en het Drontermeer en omvat naast de stad ook ’t Harde en Doornspijk. Woont u in een van die dorpen? Bel gerust, dan hoort u meteen of een klus buiten Elburg zelf past.'),
-   ('', 'Ook particulieren in Elburg kunnen bij Stef terecht, voor een rijtjeshuis of een vrijstaande woning. Bij een renovatie stemt hij het schilderwerk af op de andere werkzaamheden. Voor een bedrijfspand of VvE kan het werk in overleg in fases.'),
+   ('', '{extra}'),
+   ('', 'Vanuit Oldebroek rijdt Stef naar Elburg voor schilderwerk binnen en buiten. In huis gaat het om plafonds, muren, trappen, deuren en kozijnen. Aan de buitenkant schildert hij kozijnen, deuren en gevelhout; zit er [[houtrotreparatie|houtrot]] in, dan herstelt hij dat eerst. Ook keukenfronten en deuren strak spuiten, wanden behangen en [[onderhoud-renovatie|bestaand schilderwerk bijhouden]] horen erbij, net als schilderwerk bij een renovatie.'),
+   ('Een klus in Elburg: zo gaat het', 'Neem contact op per telefoon, per mail of via het offerteformulier. Stef komt in Elburg kijken en neemt met u de ondergrond, de kleurkeuze en de planning door. Daarna krijgt u de offerte, gratis en zonder verplichting. Van die offerte tot de oplevering spreekt u met één persoon.'),
+   ('Woning, VvE of bedrijfspand in Elburg', 'Een rijtjeshuis krijgt dezelfde afspraken als een vrijstaande woning, een VvE-complex of een [[zakelijk-vve|bedrijfspand]] in Elburg: één vast aanspreekpunt, en vooraf helderheid over de prijs, de voorbereiding en de oplevering. Woont u net buiten Elburg, bel dan even; u hoort meteen of het past.'),
   ]},
  'Nunspeet': {
-  'intro':'Voor schilderwerk in Nunspeet komt Stef van Ommen bij u thuis of op uw bedrijf kijken. Daarna krijgt u een gratis en vrijblijvende offerte.',
+  'intro':'In Nunspeet schildert Van Ommen Schilderwerken woningen en bedrijfspanden. Stef komt bij u kijken en stelt daarna een gratis offerte op, waar u niets aan vastzit.',
   'blocks':[
-   ('', '{extra} Een voorbeeld uit de projecten is het [[/projecten/particulier-buitenschilderwerk/|buitenschilderwerk bij een particuliere woning in Nunspeet]].'),
-   ('Buitenschilderwerk in Nunspeet', 'Afbladderende verf, scheurtjes en doffe plekken zijn vaak de eerste tekenen dat kozijnen, deuren of gevelhout toe zijn aan [[buitenschilderwerk|buitenschilderwerk]]. Stef kijkt eerst naar de staat van verf en hout. Het weer en de temperatuur bepalen daarna wanneer er geschilderd kan worden, en bij slecht weer schuift de planning in overleg op.'),
-   ('Eerst het hout herstellen', 'Zit er houtrot onder de verf, dan helpt een nieuwe laag weinig. Met [[houtrotreparatie|houtrotreparatie]] haalt Stef het aangetaste deel weg en herstelt hij het kozijn, zodat de verf weer goed hecht. Voor een eerste beeld helpen een overzichtsfoto en een foto van dichtbij.'),
-   ('Bedrijfspanden en VvE’s in Nunspeet', 'Voor een bedrijfspand of een VvE-gebouw maakt Stef op verzoek een onderhoudsplan, zodat u weet welk schilderwerk wanneer nodig is. Bij een renovatie stemt hij het schilderwerk af op de andere werkzaamheden.'),
-   ('', 'De gemeente Nunspeet ligt aan het Veluwemeer en bestaat naast Nunspeet uit Elspeet, Vierhouten en Hulshorst. Voor [[/schilder-elspeet/|Elspeet]] is er een eigen pagina; woont u in Vierhouten of Hulshorst, bel dan even. Binnen schildert Stef in Nunspeet ook muren, plafonds en trappen, en hij doet spuitwerk en behangwerk. U heeft één aanspreekpunt, van offerte tot oplevering.'),
+   ('Hoe een schilderklus in Nunspeet verloopt', 'Het begint met een telefoontje, een mail of het offerteformulier. Daarna komt Stef naar Nunspeet. Samen bekijkt u het werk en bespreekt u de ondergrond, de kleur en wanneer het kan. De offerte die volgt is gratis en vrijblijvend, en tot de oplevering blijft Stef uw enige aanspreekpunt.'),
+   ('', '{extra} Voor kozijnen, deuren en gevelhout doet Stef [[buitenschilderwerk|buitenschilderwerk]], en rot hout herstelt hij eerst met [[houtrotreparatie|houtrotreparatie]] voordat er verf op komt.'),
+   ('', 'Binnen in huis schildert hij plafonds, muren, deuren, kozijnen en trappen. Verder spuit hij keukenfronten en deuren strak, zet hij nieuw behang op de wand en houdt hij bestaand schilderwerk bij, ook tijdens een renovatie. Hij werkt vanuit Oldebroek en komt daarvoor naar u toe in Nunspeet.'),
+   ('Woningen, VvE’s en bedrijven in Nunspeet', 'Voor elk adres in Nunspeet, van rijtjeshuis tot vrijstaande woning en van VvE tot bedrijfspand, gelden dezelfde afspraken. U heeft één aanspreekpunt en weet vooraf wat de prijs is, wat er voorbereid moet worden en hoe de oplevering gaat. Net buiten Nunspeet? Bel even, dan weet u direct of het past. Voor Elspeet is er een eigen pagina: [[/schilder-elspeet/|schilder in Elspeet]].'),
   ]},
  'Zwolle': {
-  'intro':'Een schilder in Zwolle nodig voor uw woning, bedrijfspand of VvE? Stef van Ommen bekijkt het werk ter plekke en maakt een gratis offerte, zonder verplichtingen.',
+  'intro':'Van Ommen Schilderwerken komt naar Zwolle voor schilderwerk aan woningen en bedrijfspanden. Stef bekijkt het werk bij u en maakt er een vrijblijvende offerte voor, zonder kosten.',
   'blocks':[
-   ('', '{extra} De stad is de hoofdstad van Overijssel en ligt tussen de IJssel en de Overijsselse Vecht. Van Ommen Schilderwerken komt er vanuit Oldebroek naartoe voor binnen- en buitenschilderwerk.'),
-   ('Binnen schilderen in Zwolle', 'Bij [[binnenschilderwerk|binnenschilderwerk]] gaat het om muren, plafonds, deuren, kozijnen en trappen. Vooraf spreekt u met Stef af welke meubels opzij gaan en wie de vloer afdekt. Losse verf en gaatjes werkt hij eerst bij. Wilt u deuren of keukenfronten zonder kwaststrepen? Dan is [[spuitwerk|spuitwerk]] een optie: na ontvetten, schuren en gronden krijgen ze een gladde, egale laag.'),
-   ('Bedrijfspanden en VvE’s in Zwolle', 'Voor een kantoor, winkelpand of appartementencomplex helpt een onderhoudsplan. Daarin ziet u per gebouwdeel welk schilderwerk wanneer aandacht nodig heeft, zodat u de kosten over de jaren kunt spreiden. Lees meer over [[zakelijk-vve|zakelijk en VvE-schilderwerk]] voor panden in Zwolle.'),
-   ('Verbouwen of renoveren in Zwolle', 'Bij een renovatie in Zwolle komt het schilderwerk aan het eind, na het stucwerk en vóór de oplevering. Stef stemt zijn planning af op de andere werkzaamheden en houdt daarna desgewenst het bestaande schilderwerk bij.'),
-   ('', 'Stuur gerust een paar foto’s van de huidige situatie mee met uw aanvraag. Stef komt daarna kijken in Zwolle, en u ontvangt een offerte die u op uw gemak kunt doorlezen. Ook houtrotreparatie en behangwerk kunt u bij hem aanvragen.'),
+   ('', '{extra}'),
+   ('Binnen en buiten schilderen in Zwolle', 'Stef rijdt vanuit Oldebroek naar Zwolle. In huis schildert hij trappen, deuren, kozijnen, muren en plafonds; dat is [[binnenschilderwerk|binnenschilderwerk]]. Buiten pakt hij gevelhout, kozijnen en deuren aan, en eventuele houtrot herstelt hij voordat de verf erop gaat. Daarnaast doet hij [[spuitwerk|spuitwerk]] voor deuren en keukenfronten, behangwerk, en onderhoud van bestaand schilderwerk, ook bij een renovatie.'),
+   ('Voor woning, bedrijf of VvE in Zwolle', 'Een rijtjeshuis, een vrijstaande woning, een VvE of een [[zakelijk-vve|bedrijfspand]] in Zwolle: voor ieder gelden dezelfde afspraken. Er is één aanspreekpunt, en vooraf is duidelijk hoe het zit met de voorbereiding, de prijs en de oplevering.'),
+   ('', 'U belt Stef, stuurt een mail of vult het offerteformulier in. Hij komt naar Zwolle, bekijkt het werk en bespreekt met u de kleur, de ondergrond en de planning. Daarna volgt een gratis en vrijblijvende offerte, en houdt u tot de oplevering één aanspreekpunt. Woont u net buiten Zwolle, bel dan even om te horen of het past.'),
   ]},
  'Wezep': {
-  'intro':'Woont u in Wezep en wilt u uw huis laten schilderen, binnen of buiten? Stef van Ommen komt kijken en stuurt u een gratis, vrijblijvende offerte.',
+  'intro':'Wilt u uw woning of bedrijfspand in Wezep laten schilderen? Stef van Ommen komt kijken en maakt een gratis offerte, zonder verplichtingen.',
   'blocks':[
-   ('', 'Wezep hoort bij de gemeente Oldebroek, net als de thuisbasis van Van Ommen Schilderwerken, en ligt tussen Hattemerbroek en ’t Loo. {extra}'),
-   ('Binnenschilderwerk en behang in Wezep', 'Een andere kleur op de muur of opnieuw gelakte deuren geven een kamer snel een ander gezicht. Bij [[binnenschilderwerk|binnenschilderwerk]] schildert Stef muren, plafonds, deuren, kozijnen en trappen. Wilt u een wand met een patroon of structuur? Met [[behangwerk|behangwerk]] haalt hij eerst het oude behang eraf en maakt hij de wand glad. Een accentwand met behang naast geschilderde wanden plant hij in één keer in.'),
-   ('Onderhoud en renovatie in Wezep', 'Schilderwerk gaat langer mee als kleine beschadigingen op tijd worden bijgewerkt en kitnaden worden vernieuwd. Verbouwt u? Dan stemt Stef het schilderwerk af op de rest van de planning: na het stucwerk en vóór de oplevering. Meer daarover leest u bij [[onderhoud-renovatie|onderhoud en renovatie]].'),
-   ('Bedrijfspanden en VvE’s in Wezep', 'Voor een bedrijfspand of een VvE in Wezep is een onderhoudsplan handig: u ziet welk schilderwerk wanneer aandacht vraagt en kunt de kosten spreiden.'),
-   ('', 'Na uw telefoontje, mail of aanvraag via het formulier maakt u een afspraak. Stef bespreekt ter plekke de ondergrond, de kleur en wanneer het werk kan. Ook voor buitenschilderwerk, houtrotreparatie en spuitwerk in Wezep kunt u bij hem terecht.'),
+   ('', '{extra}'),
+   ('Van aanvraag tot oplevering in Wezep', 'Bellen, mailen of het offerteformulier invullen: alle drie kan. Stef komt daarna naar Wezep om het werk te bekijken. Hij bespreekt met u de planning, de kleur en de ondergrond. De offerte is gratis en vrijblijvend, en van begin tot eind heeft u met één aanspreekpunt te maken.'),
+   ('Wat Stef in Wezep schildert', 'Bij [[binnenschilderwerk|binnenschilderwerk]] gaat het om deuren, kozijnen, trappen, plafonds en muren. Buiten zijn het gevelhout, deuren en kozijnen, waarbij houtrot eerst wordt hersteld voordat er verf op kan. Verder spuit hij keukenfronten en deuren strak, doet hij [[behangwerk|behangwerk]] en houdt hij bestaand schilderwerk bij met [[onderhoud-renovatie|onderhoud]], ook bij een renovatie.'),
+   ('Woningen, bedrijfspanden en VvE’s in Wezep', 'Een rijtjeshuis, een vrijstaande woning, een VvE of een bedrijfspand in Wezep: de afspraken zijn voor iedereen gelijk. U weet vooraf waar u aan toe bent met prijs, voorbereiding en oplevering, en u spreekt steeds met dezelfde persoon. Woont u net buiten Wezep? Even bellen, dan hoort u direct of het past.'),
   ]},
  'Oldebroek': {
-  'intro':'Van Ommen Schilderwerken zit aan de Bovendwarsweg in Oldebroek. Vanuit hier schildert Stef van Ommen woningen, bedrijfspanden en VvE’s, en een offerte is gratis en vrijblijvend.',
+  'intro':'Van Ommen Schilderwerken werkt vanuit Oldebroek en schildert woningen en bedrijfspanden in Oldebroek. Stef komt langs, bekijkt het werk en stuurt een gratis offerte, zonder verplichtingen.',
   'blocks':[
-   ('', '{extra} Een balie als die in het gemeentehuis van Oldebroek ziet u van dichtbij en raakt u dagelijks aan, dus de afwerking moet glad en egaal zijn.'),
-   ('Spuitwerk en lakwerk in Oldebroek', 'Voor deuren, kozijnen, trappen en keukenfronten is [[spuitwerk|spuitwerk]] een manier om een egale laag zonder kwaststrepen te krijgen. Het bestaande werk wordt eerst ontvet, geschuurd en zo nodig gegrond. Stef spreekt met u af welke deuren en ruimtes tijdens het drogen even niet gebruikt kunnen worden.'),
-   ('Binnen schilderen in de gemeente Oldebroek', 'Muren, plafonds, deuren en trappen vallen onder [[binnenschilderwerk|binnenschilderwerk]]. Vooraf hoort u wat vrij moet staan en of er kamer voor kamer gewerkt kan worden. Bij de gemeente horen naast Oldebroek ook Wezep, Hattemerbroek, ’t Loo, Noordeinde en Oosterwolde. Voor [[/schilder-wezep/|Wezep]] is er een aparte pagina.'),
-   ('Verbouwen in Oldebroek', 'Bij een renovatie of verbouwing in Oldebroek, van woning of bedrijfspand, plant Stef het schilderwerk na het stucwerk en vóór de oplevering. Bestaand schilderwerk dat nog goed is, houdt hij bij met periodiek onderhoud.'),
-   ('', 'Bedrijven en VvE’s in Oldebroek kunnen een onderhoudsplan laten maken, zodat duidelijk is welk schilderwerk wanneer aan de beurt is. Zie [[zakelijk-vve|zakelijk en VvE-schilderwerk]]. Buitenschilderwerk, houtrotreparatie en behangwerk doet Stef ook; u belt of mailt hem rechtstreeks.'),
+   ('', '{extra}'),
+   ('Schilderwerk in Oldebroek, binnen en buiten', 'Bij [[binnenschilderwerk|binnenschilderwerk]] neemt Stef muren en plafonds onder handen, en ook deuren, kozijnen en trappen. Aan de buitenkant schildert hij kozijnen, gevelhout en deuren; houtrot wordt eerst hersteld, anders kan er geen verf op. Hij [[spuitwerk|spuit]] deuren en keukenfronten strak, behangt wanden en houdt bestaand schilderwerk bij, ook bij een renovatie in Oldebroek.'),
+   ('Zo pakt u een klus in Oldebroek aan', 'Bel, mail of gebruik het offerteformulier. Stef komt bij u kijken en loopt met u de ondergrond, de kleur en de planning door. U krijgt een offerte zonder kosten en zonder verplichting, en u houdt één aanspreekpunt tot en met de oplevering.'),
+   ('Woning, bedrijf of VvE in Oldebroek', 'Voor een rijtjeshuis gelden dezelfde afspraken als voor een vrijstaande woning, een VvE of een [[zakelijk-vve|bedrijfspand]] in Oldebroek: één aanspreekpunt en vooraf helderheid over prijs, voorbereiding en oplevering. Woont u net buiten Oldebroek, bijvoorbeeld in Wezep? Daarvoor is er een eigen pagina: [[/schilder-wezep/|schilder in Wezep]].'),
   ]},
  'Harderwijk': {
-  'intro':'Schilderwerk aan een woning of bedrijfspand in Harderwijk? Stef van Ommen komt het werk bekijken en maakt een vrijblijvende offerte, zonder kosten.',
+  'intro':'Voor schilderwerk in Harderwijk komt Stef van Ommen bij u langs. Hij bekijkt uw woning of bedrijfspand en maakt een offerte, gratis en vrijblijvend.',
   'blocks':[
-   ('Harderwijk, Hanzestad aan het Veluwemeer', 'Harderwijk is een Hanze- en vestingstad aan het Wolderwijd en het Veluwemeer. Bij de gemeente hoort ook het dorp Hierden; ook bewoners daar kunnen bellen om te horen of een klus past. {extra}'),
-   ('Bedrijfspanden en VvE’s in Harderwijk', 'Voor een bedrijfspand, VvE of appartementencomplex maakt Stef een onderhoudsplan. Daarin staat per onderdeel wanneer schilderwerk nodig is, zodat de kosten over meerdere jaren verdeeld kunnen worden. Werken in fases, per gebouw of per onderdeel, kan in overleg. Meer hierover: [[zakelijk-vve|zakelijk en VvE-schilderwerk]].'),
-   ('', 'Bij woningen in Harderwijk draait het buiten meestal om kozijnen, deuren en gevelhout. Voor [[buitenschilderwerk|buitenschilderwerk]] bekijkt Stef eerst de verf en het hout, en hij bespreekt hoe ramen en hoger houtwerk bereikbaar zijn. Bestaand schilderwerk dat op tijd wordt bijgehouden, gaat langer mee; daarover gaat [[onderhoud-renovatie|onderhoud en renovatie]].'),
-   ('Zo gaat het in zijn werk in Harderwijk', 'U neemt contact op per telefoon, mail of offerteformulier. Stef komt naar Harderwijk, bespreekt met u ondergrond, kleur en planning en stuurt een offerte. Binnenschilderwerk, houtrotreparatie, spuitwerk en behangwerk horen ook bij zijn werk.'),
+   ('Woningen, bedrijfspanden en VvE’s in Harderwijk', 'Rijtjeshuis, vrijstaande woning, VvE of [[zakelijk-vve|bedrijfspand]]: in Harderwijk werkt Stef voor iedereen met dezelfde afspraken. Er is één aanspreekpunt, en u weet vooraf hoe het zit met de prijs, de voorbereiding en de oplevering.'),
+   ('', '{extra}'),
+   ('', 'Van Ommen Schilderwerken komt vanuit Oldebroek naar Harderwijk. Binnen schildert Stef plafonds, muren, kozijnen, deuren en trappen. Buiten doet hij [[buitenschilderwerk|buitenschilderwerk]] aan deuren, kozijnen en gevelhout, en hij herstelt houtrot voordat er verf op komt. Ook strak spuitwerk van deuren en keukenfronten, behangen en [[onderhoud-renovatie|onderhoud van bestaand schilderwerk]], ook bij een renovatie, kunt u bij hem aanvragen.'),
+   ('De werkwijze in Harderwijk', 'U neemt contact op per telefoon, per mail of via het offerteformulier. Stef komt naar Harderwijk, bekijkt het werk en bespreekt de ondergrond, de kleur en de planning. Daarna ontvangt u een gratis offerte zonder verplichtingen. Tot de oplevering is hij uw aanspreekpunt. Net buiten Harderwijk? Bel even om te horen of het past.'),
   ]},
  'Kampen': {
-  'intro':'In Kampen schildert Van Ommen Schilderwerken woningen en bedrijfspanden, binnen en buiten. Stef bekijkt eerst het werk; de offerte die volgt is gratis en vrijblijvend.',
+  'intro':'Van Ommen Schilderwerken schildert in Kampen voor woningen en bedrijfspanden. Na een bezoek van Stef ontvangt u een gratis offerte, die u vrijblijvend kunt bekijken.',
   'blocks':[
-   ('', 'Kampen ligt in Overijssel, op de linkeroever van de IJssel. De gemeente omvat ook IJsselmuiden, Grafhorst, Wilsum, Zalk en ’s-Heerenbroek. {extra}'),
-   ('Kozijnen en deuren in de binnenstad van Kampen', 'Oudere kozijnen en deuren vragen bij [[buitenschilderwerk|buitenschilderwerk]] een goede inspectie. Zachte plekken, open naden en bladderende verf, vooral onderaan, kunnen wijzen op houtrot. Stef herstelt dat eerst met [[houtrotreparatie|houtrotreparatie]]: het rotte deel eruit, het kozijn hersteld en daarna pas verf.'),
-   ('Binnen in uw woning in Kampen', 'Binnen schildert Stef muren, plafonds, deuren en trappen. Voor een wand met kleur, structuur of patroon is er [[behangwerk|behangwerk]], inclusief het verwijderen van oud behang en het glad maken van de wand. Heeft u al een behang uitgekozen, geef dan merk en nummer door.'),
-   ('Bedrijfspanden en VvE’s in Kampen', 'Ook voor bedrijven en VvE’s in Kampen kan Stef het schilderwerk verzorgen. Een onderhoudsplan maakt zichtbaar welk schilderwerk wanneer aan de beurt is. Bij een renovatie van een bedrijfspand of woning sluit het schilderwerk aan op de rest van de verbouwing.'),
-   ('', 'Een aanvraag begint met een telefoontje, een mail of het offerteformulier. Daarna komt Stef naar Kampen. U bespreekt samen het werk, de voorbereiding en de planning, en ook voor spuitwerk of onderhoud blijft hij uw vaste aanspreekpunt.'),
+   ('', '{extra}'),
+   ('Een schilder in Kampen voor binnen en buiten', 'Stef werkt vanuit Oldebroek en komt naar Kampen. Bij [[buitenschilderwerk|buitenschilderwerk]] schildert hij gevelhout, kozijnen en deuren; [[houtrotreparatie|houtrot]] moet eerst hersteld zijn voordat de verf erop kan. Binnen gaat het om muren, deuren, plafonds, trappen en kozijnen. Hij spuit ook deuren en keukenfronten strak, [[behangwerk|behangt]] wanden en houdt bestaand schilderwerk bij, ook tijdens een renovatie.'),
+   ('Van eerste contact tot oplevering in Kampen', 'Via de telefoon, de mail of het offerteformulier vraagt u het aan. Stef komt in Kampen het werk bekijken en bespreekt met u de kleur, de planning en de ondergrond. U ontvangt een gratis, vrijblijvende offerte en heeft van begin tot eind één aanspreekpunt.'),
+   ('Rijtjeshuis, VvE of bedrijfspand in Kampen', 'Voor een VvE, een bedrijfspand, een vrijstaande woning of een rijtjeshuis in Kampen maakt Stef dezelfde afspraken: één aanspreekpunt, en vooraf duidelijkheid over de voorbereiding, de prijs en de oplevering. Woont u net buiten Kampen, bel dan even. U hoort direct of het past.'),
   ]},
  'Dronten': {
-  'intro':'Ook in Dronten kunt u Van Ommen Schilderwerken inschakelen voor binnen- en buitenschilderwerk. Stef komt langs en maakt daarna een gratis offerte, vrijblijvend.',
+  'intro':'Ook in Dronten schildert Van Ommen Schilderwerken woningen en bedrijfspanden. Stef komt het werk bekijken; de offerte die u daarna krijgt is gratis en vrijblijvend.',
   'blocks':[
-   ('', 'Dronten ligt in Oostelijk Flevoland, in de provincie Flevoland. Bij de gemeente horen ook Biddinghuizen en Swifterbant. {extra}'),
-   ('Buitenschilderwerk in Dronten', 'Kozijnen, deuren en houten geveldelen beschermt Stef met [[buitenschilderwerk|buitenschilderwerk]]. Doffe plekken, scheurtjes en afbladderende verf zijn signalen om het te laten bekijken. Wind, regen en temperatuur bepalen wanneer het werk verantwoord kan; bij ongeschikt weer schuift de planning in overleg op.'),
-   ('Onderhoud op tijd', 'Met [[onderhoud-renovatie|onderhoud en renovatie]] worden kleine beschadigingen bijgewerkt en kitnaden vernieuwd voordat het hout eronder lijdt. Een controle om de twee jaar helpt om kleine schade klein te houden. Bedrijven en VvE’s in Dronten kunnen daarvoor een onderhoudsplan laten opstellen.'),
-   ('Woningen, bedrijfspanden en VvE’s in Dronten', 'Een rijwoning, een vrijstaand huis, een bedrijfspand of een complex van een VvE in Dronten: voor elk daarvan weet u vooraf wat de prijs, de voorbereiding en de oplevering inhouden. Bij een renovatie of verbouwing van een bedrijfspand kan Stef ook houtrotreparatie en behangwerk meenemen.'),
-   ('', 'Binnen kunt u deuren, kozijnen en keukenfronten laten [[spuitwerk|spuiten]] voor een gladde laag zonder kwaststrepen. Stef komt eerst kijken in Dronten, bespreekt kleur en glansgraad en stuurt dan zijn offerte. Van eerste gesprek tot oplevering heeft u met hem te maken.'),
+   ('Zo werkt het in Dronten', 'Stuur een mail, bel of vul het offerteformulier in. Stef komt naar Dronten en bekijkt het werk. Met u bespreekt hij de ondergrond, de planning en de kleur. U ontvangt daarna een gratis offerte zonder verplichting, en u heeft één aanspreekpunt tot het werk is opgeleverd.'),
+   ('', '{extra}'),
+   ('Binnen- en buitenwerk in Dronten', 'Vanuit Oldebroek komt Stef naar Dronten voor [[buitenschilderwerk|buitenschilderwerk]] aan kozijnen, gevelhout en deuren. Houtrot herstelt hij eerst, want daarover kan geen verf. Binnen schildert hij muren, kozijnen, trappen, plafonds en deuren. Daarnaast [[spuitwerk|spuit]] hij keukenfronten en deuren strak, behangt hij wanden en houdt hij bestaand schilderwerk bij, ook bij een [[onderhoud-renovatie|renovatie]].'),
+   ('Voor woningen, VvE’s en bedrijven in Dronten', 'Een vrijstaande woning, een rijtjeshuis, een bedrijfspand of een VvE in Dronten: de afspraken zijn hetzelfde. U heeft één aanspreekpunt en hoort vooraf wat de prijs, de voorbereiding en de oplevering inhouden. Woont u net buiten Dronten? Bel even, dan hoort u meteen of het past.'),
   ]},
  'Ermelo': {
-  'intro':'Zoekt u een schilder in Ermelo voor binnen of buiten? Stef van Ommen komt het werk bekijken en maakt een gratis, vrijblijvende offerte op maat.',
+  'intro':'Zoekt u een schilder in Ermelo voor uw woning of bedrijfspand? Stef van Ommen komt langs om het werk te bekijken en maakt een gratis, vrijblijvende offerte.',
   'blocks':[
-   ('Veel hout aan de gevel in Ermelo', '{extra} Dat houtwerk staat het hele jaar in weer en wind. [[buitenschilderwerk|Buitenschilderwerk]] houdt het beschermd: Stef bekijkt de verf en het hout en bespreekt hoe hij bij hoger gelegen delen komt.'),
-   ('', 'Onder de verf kan houtrot ontstaan zonder dat u het ziet, vaak bij een verbinding of aan de onderkant van een kozijn. Met [[houtrotreparatie|houtrotreparatie]] wordt het aangetaste hout eerst hersteld. Twijfelt u? Laat het bekijken voordat de schade groter wordt.'),
-   ('Ook binnen schilderen in Ermelo', 'Muren, plafonds, deuren, kozijnen en trappen: [[binnenschilderwerk|binnenschilderwerk]] geeft een kamer een andere uitstraling zonder te verbouwen. Stef bespreekt vooraf welke afwerking bij het dagelijks gebruik past.'),
-   ('Bedrijfspanden en VvE’s in Ermelo', 'Voor een bedrijfspand in Ermelo of een gebouw van een VvE kijkt Stef verder vooruit. Met een onderhoudsplan ziet u welk schilderwerk de komende jaren nodig is, en bij een renovatie stemt hij zijn werk af op de planning van de andere werkzaamheden.'),
-   ('', 'De gemeente Ermelo grenst aan het Nuldernauw en het Wolderwijd. Naast Ermelo horen er onder meer Horst, Speuld, Telgt en Drie bij. Woont u daar? Bel of mail, dan hoort u of Stef kan komen. Spuitwerk, behangwerk en schilderwerk voor bedrijven en VvE’s zijn ook mogelijk.'),
+   ('', 'Van Ommen Schilderwerken werkt vanuit Oldebroek en komt naar Ermelo. {extra}'),
+   ('Wat er in Ermelo geschilderd kan worden', 'Bij [[buitenschilderwerk|buitenschilderwerk]] gaat het om kozijnen, deuren en gevelhout, met [[houtrotreparatie|herstel van houtrot]] vooraf als dat nodig is, want op rot hout kan geen verf. Bij binnenschilderwerk schildert Stef de muren, de plafonds, de trappen, de deuren en de kozijnen. Ook kan hij deuren en keukenfronten strak spuiten, wanden behangen en bestaand schilderwerk bijhouden, ook bij een renovatie.'),
+   ('Afspraken voor woningen, bedrijven en VvE’s in Ermelo', 'In Ermelo maakt het voor de afspraken niet uit om welk pand het gaat. Een rijtjeshuis, een vrijstaande woning, een VvE of een bedrijfspand: u heeft één aanspreekpunt en vooraf duidelijkheid over prijs, voorbereiding en oplevering.'),
+   ('', 'Een klus begint met een telefoontje, een mail of het offerteformulier. Stef komt naar Ermelo om te kijken en bespreekt met u kleur, ondergrond en planning. De offerte is gratis en vrijblijvend, en tot de oplevering blijft u met Stef schakelen. Net buiten Ermelo? Bel even, dan hoort u direct of het past.'),
   ]},
  'Putten': {
-  'intro':'Wilt u uw woning in Putten laten schilderen? Van Ommen Schilderwerken komt langs om te kijken en maakt een gratis offerte, waar u niets aan vastzit.',
+  'intro':'Wilt u uw woning of bedrijfspand in Putten laten schilderen? Van Ommen Schilderwerken komt langs, bekijkt het werk en maakt een gratis offerte waar u niets aan vastzit.',
   'blocks':[
-   ('', '{extra} De gemeente Putten ligt in Gelderland en grenst in het westen aan het Nuldernauw. Bij de gemeente horen ook buurtschappen als Huinen en Krachtighuizen.'),
-   ('Binnen aan de slag in Putten', 'Frisse muren en plafonds, net geschilderde deuren en trappen: dat is [[binnenschilderwerk|binnenschilderwerk]]. Stef spreekt met u af welke meubels opzij moeten en of het kamer voor kamer kan. Zo weet u wat u zelf voorbereidt.'),
-   ('Spuitwerk en behang in Putten', 'Keukenfronten en deurtjes kunnen vaak in een nieuwe kleur worden gespoten. Met [[spuitwerk|spuitwerk]] krijgen ze een egale afwerking zonder kwaststrepen. Liever een patroon op de wand? [[behangwerk|Behangwerk]] begint met een gladde ondergrond; daarna gaat het nieuwe behang erop, met aandacht voor naden en aansluitende patronen.'),
-   ('Bedrijfspanden, VvE’s en renovatie in Putten', 'Voor een bedrijfspand of VvE in Putten kan Stef een onderhoudsplan maken, zodat het schilderwerk over meerdere jaren te verdelen is. Bij een renovatie van een woning of bedrijfspand komt het schilderwerk na het stucwerk.'),
-   ('', 'Buitenschilderwerk, houtrotreparatie en onderhoud doet Stef in Putten ook. U belt of mailt, hij komt kijken, en u heeft één aanspreekpunt van offerte tot oplevering.'),
+   ('', '{extra}'),
+   ('Een schilderklus in Putten, stap voor stap', 'Eerst neemt u contact op: bellen, mailen of het offerteformulier. Dan komt Stef naar Putten om het werk te bekijken en de ondergrond, de kleur en de planning met u te bespreken. U krijgt een gratis en vrijblijvende offerte. Van die offerte tot de oplevering heeft u één aanspreekpunt.'),
+   ('', 'Binnen in uw woning in Putten schildert Stef deuren, trappen, kozijnen, plafonds en muren; dat valt onder [[binnenschilderwerk|binnenschilderwerk]]. Buiten zijn het kozijnen, gevelhout en deuren, en houtrot wordt eerst hersteld zodat er weer verf op kan. Hij doet ook [[spuitwerk|spuitwerk]] voor keukenfronten en deuren, [[behangwerk|behangwerk]], en onderhoud van bestaand schilderwerk, ook bij een renovatie.'),
+   ('Rijtjeshuis, vrijstaand, VvE of bedrijfspand in Putten', 'Voor elk type pand in Putten, ook een VvE of een bedrijfspand, gelden dezelfde afspraken: één vast aanspreekpunt en vooraf duidelijkheid over prijs, voorbereiding en oplevering. Woont u net buiten Putten, bel dan even. U hoort direct of het past.'),
   ]},
  'Heerde': {
   'intro':'Van Ommen Schilderwerken komt in Heerde langs voor schilderwerk aan woningen en bedrijfspanden. Na een bezoek maakt Stef een gratis en vrijblijvende offerte.',
   'blocks':[
-   ('', '{extra} Bij de gemeente Heerde horen ook Wapenveld, Veessen, Vorchten en Hoorn.'),
-   ('Houtrot herstellen in Heerde', 'Bij oudere houten gevels en kozijnen kan [[houtrotreparatie|houtrotreparatie]] de eerste stap zijn. Zacht hout, donkere plekken en open naden zijn tekenen om op te letten. Stef verwijdert het rotte deel, herstelt het hout en maakt het klaar voor een nieuwe verflaag.'),
-   ('Buitenschilderwerk en onderhoud in Heerde', 'Daarna volgt het [[buitenschilderwerk|buitenschilderwerk]] zelf, op een moment dat het weer het toelaat. Wie zijn schilderwerk daarna op tijd laat bijhouden, voorkomt grotere reparaties. Bij [[onderhoud-renovatie|onderhoud en renovatie]] hoort ook het bijwerken van kleine beschadigingen en het vernieuwen van kitnaden.'),
-   ('Een pand in Heerde of Wapenveld', 'Voor een bedrijfspand of een VvE in Heerde maakt Stef desgewenst een onderhoudsplan. Daarin staat welk schilderwerk eerst moet en wat kan wachten, zodat een VvE de kosten kan spreiden. Woont u in Wapenveld, Veessen of Vorchten? Bel even, dan hoort u of het past.'),
-   ('', 'Voor een eerste gesprek belt of mailt u Stef, of u vult het offerteformulier in. Hij komt naar Heerde, kijkt naar de ondergrond en bespreekt kleur en planning. Binnenschilderwerk, spuitwerk en behangwerk horen ook bij de mogelijkheden.'),
+   ('', '{extra}'),
+   ('Houtrot, buitenwerk en binnenwerk in Heerde', 'Bij [[buitenschilderwerk|buitenschilderwerk]] schildert Stef kozijnen, deuren en gevelhout. Is er [[houtrotreparatie|houtrot]], dan wordt dat eerst hersteld; pas dan kan er verf op. Binnen gaat het om plafonds, kozijnen, muren, trappen en deuren. Hij spuit bovendien deuren en keukenfronten strak, behangt wanden en houdt bestaand schilderwerk bij met [[onderhoud-renovatie|onderhoud]], ook bij een renovatie. Daarvoor komt hij vanuit Oldebroek naar Heerde.'),
+   ('Voor woningen, bedrijfspanden en VvE’s in Heerde', 'In Heerde krijgt een rijtjeshuis dezelfde afspraken als een vrijstaande woning, een VvE of een bedrijfspand: één aanspreekpunt, en vooraf helder wat de prijs, de voorbereiding en de oplevering zijn.'),
+   ('', 'Voor een eerste gesprek belt of mailt u Stef, of u vult het offerteformulier in. Hij komt naar Heerde, kijkt naar de ondergrond en bespreekt kleur en planning. Daarna volgt een gratis offerte, zonder verplichting, en blijft hij tot de oplevering uw aanspreekpunt. Woont u net buiten Heerde? Bel even, dan weet u direct of het past.'),
   ]},
  'Epe': {
-  'intro':'Schilder nodig in Epe? Stef van Ommen schildert woningen en bedrijfspanden, binnen en buiten, en maakt vooraf een gratis offerte waar u vrij in bent.',
+  'intro':'Schilder nodig in Epe? Stef van Ommen schildert woningen en bedrijfspanden en maakt na een bezoek een gratis offerte, waar u vrij in bent.',
   'blocks':[
-   ('', 'De gemeente Epe heeft vier dorpen: Epe, Vaassen, Emst en Oene. {extra}'),
-   ('Buitenkant beschermen in Epe', '[[buitenschilderwerk|Buitenschilderwerk]] beschermt kozijnen, deuren en gevelhout. Stef bekijkt de staat van de verf en het hout en kijkt of er eerst houtrot hersteld moet worden. Regen, temperatuur en de ondergrond bepalen het moment waarop hij begint.'),
-   ('Binnenwanden schilderen of behangen', 'Binnen kiest u voor verf, behang of een combinatie. [[binnenschilderwerk|Binnenschilderwerk]] omvat muren, plafonds, deuren en trappen. Bij [[behangwerk|behangwerk]] verwijdert Stef oud behang, werkt hij gaatjes weg en brengt hij het nieuwe behang aan. Een accentwand met behang en de rest in een passende kleur plant hij in één keer in.'),
-   ('Werk voor particulieren en bedrijven in Epe', 'Van rijtjeshuis tot bedrijfspand: in Epe, Vaassen, Emst en Oene bespreekt Stef vooraf de prijs, de voorbereiding en de oplevering. Bij een renovatie plant hij het schilderwerk na het stucwerk. Voor een VvE kan hij een onderhoudsplan maken.'),
-   ('', 'Stuur bij uw aanvraag een paar foto’s mee; dat geeft een eerste beeld. Daarna komt Stef in Epe kijken en bespreekt hij met u wat er moet gebeuren. Ook spuitwerk en schilderwerk voor bedrijven en VvE’s zijn mogelijk.'),
+   ('Wat Stef in Epe doet', 'Vanuit Oldebroek komt Stef naar Epe voor binnen- en buitenwerk. [[buitenschilderwerk|Buitenschilderwerk]] betekent kozijnen, gevelhout en deuren, en houtrot herstellen voordat er verf op kan. [[binnenschilderwerk|Binnenschilderwerk]] betekent muren, trappen, deuren, plafonds en kozijnen. Verder spuit hij keukenfronten en deuren strak, zet hij [[behangwerk|behang]] op wanden en houdt hij bestaand schilderwerk bij, ook bij een renovatie.'),
+   ('', '{extra}'),
+   ('Woning, VvE of bedrijfspand in Epe', 'Een rijtjeshuis of een vrijstaande woning, een VvE of een bedrijfspand in Epe: overal dezelfde afspraken. Eén aanspreekpunt, en vooraf duidelijk wat de prijs, de voorbereiding en de oplevering zijn.'),
+   ('Een klus aanvragen in Epe', 'Bel Stef, stuur een mail of vul het offerteformulier in. Hij komt in Epe kijken en bespreekt de ondergrond, de kleur en de planning met u. U ontvangt een offerte zonder kosten en zonder verplichting, en houdt één aanspreekpunt tot de oplevering. Net buiten Epe? Een telefoontje is genoeg om te horen of het past.'),
   ]},
  'Hattem': {
-  'intro':'Een schilder voor uw huis of pand in Hattem: Stef van Ommen bekijkt het werk bij u en stuurt daarna een offerte. Die is gratis en vrijblijvend.',
+  'intro':'Een schilder voor uw woning of bedrijfspand in Hattem: Stef van Ommen bekijkt het werk bij u en stuurt daarna een offerte. Die is gratis en vrijblijvend.',
   'blocks':[
-   ('Oude kozijnen in Hattem', 'Hattem is een Hanzestad in de provincie Gelderland. {extra} Bij oude kozijnen controleert Stef eerst of er houtrot in zit. Met [[houtrotreparatie|houtrotreparatie]] herstelt hij aangetast hout, zodat de nieuwe verflaag weer goed hecht.'),
-   ('', 'Houtrot zit vaak onderaan een kozijn of bij een verbinding. Ziet u zachte plekken of loslatende verf? Maak dan een overzichtsfoto en een foto van dichtbij en stuur die mee met uw aanvraag.'),
-   ('Binnenschilderwerk en spuitwerk in Hattem', 'Voor muren, plafonds, deuren en trappen is er [[binnenschilderwerk|binnenschilderwerk]]. Deuren, kozijnen en keukenfronten die u dagelijks aanraakt, kunnen ook gespoten worden. [[spuitwerk|Spuitwerk]] geeft een gladde laag zonder kwaststrepen; vooraf kiest u samen met Stef de kleur en de glansgraad.'),
-   ('Schilderwerk voor bedrijfspanden in Hattem', 'Ook een bedrijfspand of een VvE-complex in Hattem kan Stef schilderen. Bij een renovatie of verbouwing in Hattem komt het schilderwerk aan het eind: na het stucwerk en vóór de oplevering.'),
-   ('', 'Buitenschilderwerk, behangwerk en een onderhoudsplan voor bedrijven of VvE’s kunt u ook aanvragen. U bespreekt alles rechtstreeks met Stef, die het werk zelf uitvoert.'),
+   ('', '{extra}'),
+   ('Oude kozijnen en ander schilderwerk in Hattem', 'Bij buitenwerk in Hattem gaat het om kozijnen, deuren en gevelhout, en houtrot herstelt Stef met [[houtrotreparatie|houtrotreparatie]] voordat er verf op kan. Bij [[binnenschilderwerk|binnenschilderwerk]] schildert hij kozijnen, deuren, muren, plafonds en trappen. Ook [[spuitwerk|spuitwerk]] van keukenfronten en deuren, behangwerk en het bijhouden van bestaand schilderwerk, ook bij een renovatie, horen bij zijn werk. Hij komt daarvoor vanuit Oldebroek.'),
+   ('Zo verloopt het in Hattem', 'U vraagt het aan per telefoon, per mail of met het offerteformulier. Stef komt naar Hattem en bespreekt met u ter plekke de planning, de ondergrond en de kleur. Daarna stuurt hij een gratis offerte die u vrijblijvend kunt bekijken. U spreekt tot de oplevering steeds met hem.'),
+   ('Woning, VvE of bedrijfspand in Hattem', 'Voor een rijtjeshuis, een vrijstaande woning, een VvE of een bedrijfspand in Hattem maakt Stef dezelfde afspraken. U heeft één aanspreekpunt en hoort vooraf wat u kunt verwachten van prijs, voorbereiding en oplevering. Woont u net buiten Hattem, bel dan even; u hoort direct of het past.'),
   ]},
  'Elspeet': {
   'intro':'Ook in Elspeet komt Stef van Ommen langs voor schilderwerk aan uw woning of bedrijfspand. Na een bezoek krijgt u een offerte, gratis en vrijblijvend.',
   'blocks':[
-   ('', 'Elspeet is een dorp in de gemeente [[/schilder-nunspeet/|Nunspeet]], op de noordelijke Veluwe in Gelderland. Ten noorden van het dorp ligt de Elspeetsche Heide. {extra}'),
-   ('Buitenschilderwerk in Elspeet', 'Voor [[buitenschilderwerk|buitenschilderwerk]] aan kozijnen, deuren en gevelhout kijkt Stef eerst naar de staat van verf en hout. Is er houtrot, dan wordt dat eerst hersteld. Hij plant het werk op een moment dat temperatuur en vocht het toelaten.'),
-   ('Bijhouden wat er al is', 'Schilderwerk dat op tijd wordt bijgewerkt, gaat langer mee. Bij [[onderhoud-renovatie|onderhoud en renovatie]] werkt Stef kleine beschadigingen bij en vernieuwt hij kitnaden. Bij een verbouwing komt het schilderwerk na het stucwerk en vóór de oplevering.'),
-   ('Voor bewoners, bedrijven en VvE’s in Elspeet', 'Heeft u in Elspeet een bedrijfspand of beheert u als VvE een gebouw, dan helpt een onderhoudsplan om te zien welk schilderwerk wanneer nodig is. Particulieren kunnen binnen ook deuren of keukenfronten laten spuiten, voor een egale laag zonder kwaststrepen. Voor VvE-werk kunt u ook een planning in fases afspreken.'),
-   ('', 'Binnen kan het ook: muren en plafonds schilderen, of een wand laten [[behangwerk|behangen]]. U belt, mailt of vult het formulier in, en Stef komt naar Elspeet om alles met u door te nemen.'),
+   ('', '{extra}'),
+   ('Buitenschilderwerk en meer in Elspeet', 'Aan de buitenkant schildert Stef deuren, gevelhout en kozijnen. Dat is [[buitenschilderwerk|buitenschilderwerk]], en houtrot wordt daarbij eerst hersteld zodat de verf erop kan. Binnen schildert hij kozijnen, trappen, plafonds, muren en deuren. Ook het strak spuiten van deuren en keukenfronten, [[behangwerk|behang]] en het [[onderhoud-renovatie|bijhouden van bestaand schilderwerk]], ook bij een renovatie, kunt u bij hem aanvragen. Hij werkt vanuit Oldebroek en komt naar Elspeet.'),
+   ('Woningen, bedrijven en VvE’s in Elspeet', 'Een VvE, een bedrijfspand, een rijtjeshuis of een vrijstaande woning in Elspeet: de afspraken zijn steeds gelijk. Eén aanspreekpunt, en vooraf duidelijkheid over prijs, voorbereiding en oplevering.'),
+   ('Uw schilderklus in Elspeet aanvragen', 'U belt, mailt of vult het formulier in. Stef komt naar Elspeet, bekijkt het werk en neemt de ondergrond, de kleur en de planning met u door. De offerte is gratis en vrijblijvend, en tot de oplevering blijft hij uw aanspreekpunt. Woont u in Nunspeet? Daarvoor is er een eigen pagina: [[/schilder-nunspeet/|schilder in Nunspeet]].'),
   ]},
 }
 PLACES = [
