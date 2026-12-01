@@ -114,7 +114,7 @@ def render(route,title,desc,content,active,home=False,gallery=False,private=Fals
   article.append(html.fromstring('<p>Bekijk ook <a href="/projecten/">onze afgeronde schilderprojecten</a>.</p>'))
  privacy=s.get_element_by_id('privacy-dialog')
  privacy.find('p').text='Het offerteformulier op de contactpagina stuurt uw gegevens naar Van Ommen Schilderwerken. De aanvraag wordt op de website bewaard om uw vraag te behandelen. U ontvangt een bevestiging op het ingevulde e-mailadres. Als u via WhatsApp contact opneemt, verstuurt u uw bericht daar.'
- privacy.append(html.fromstring('<p>De website gebruikt geen analyse- of advertentiecookies. Alleen anonieme totaaltellingen per pagina en actie worden bewaard, zonder IP-adres, gebruikersprofiel of unieke bezoeker.</p>'))
+ privacy.append(html.fromstring('<p>De website gebruikt geen analyse- of advertentiecookies. Alleen anonieme totaaltellingen per pagina en actie worden bewaard, zonder IP-adres, gebruikersprofiel of unieke bezoeker. Daarnaast telt Cloudflare Web Analytics het aantal bezoeken, zonder cookies en zonder gebruikersprofiel.</p>'))
  for i,brand in enumerate(cls('brand',s)):
   insert_content(brand,brand_art(f'brand-ink-{i}'))
   brand.set('class',brand.get('class')+' brand-integrated')
@@ -551,7 +551,7 @@ render('/sitemap/','Sitemap','Overzicht van alle pagina’s van Van Ommen Schild
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
   Cache-Control: public, max-age=0, must-revalidate
 /assets/*
   ! Cache-Control
