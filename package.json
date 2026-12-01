@@ -10,7 +10,8 @@
     "db:migrate:local": "wrangler d1 migrations apply van-ommen-schilderwerken --local",
     "db:migrate": "wrangler d1 migrations apply van-ommen-schilderwerken --remote",
     "deploy": "npm run build && npm run check && wrangler pages deploy dist",
-    "preview": "python scripts/build-preview.py"
+    "preview": "python scripts/build-preview.py",
+    "test": "node --test tests/offerte.test.mjs tests/seo.test.mjs tests/host.test.mjs"
   },
   "devDependencies": {
     "drizzle-kit": "^0.31.11",
