@@ -4,7 +4,9 @@ Teksten om te plakken. Alle feiten komen van www.vanommenschilderwerken.nl (home
 
 ## 1. Kop (max. 220 tekens)
 
-Eigenaar Van Ommen Schilderwerken | Schilder in Oldebroek, Wezep, Elburg, Nunspeet en Zwolle | Binnen- en buitenschilderwerk, spuitwerk, houtrot en behang | Woningen, bedrijfspanden en VvE's
+Schilder in Oldebroek, Wezep, Elburg en Zwolle | Eigenaar Van Ommen Schilderwerken | Binnen, buiten, spuitwerk en behang | Woningen, bedrijven en VvE's
+
+De eerste 50 à 60 tekens zijn wat mensen zien in zoekresultaten, reacties en op mobiel. Daarom staat het zoekwoord (schilder + plaats) vooraan en de bedrijfsnaam erna.
 
 ## 2. Info (max. 2.600 tekens)
 
